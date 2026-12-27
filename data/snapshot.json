@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T22:02:14.575Z",
-  "updatedAtLocal": "Dec 27, 2026, 3:02:14 p.m.",
+  "updatedAt": "2026-12-27T22:48:42.749Z",
+  "updatedAtLocal": "Dec 27, 2026, 3:48:42 p.m.",
   "timezone": "America/Vancouver",
   "feeds": {
     "prpa": {
       "ok": true,
       "count": 28,
-      "checkedAt": "2026-12-27T22:02:14.575Z",
+      "checkedAt": "2026-12-27T22:48:42.749Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
     "transportial": {
       "ok": false,
       "count": 0,
-      "checkedAt": "2026-12-27T22:02:14.575Z",
+      "checkedAt": "2026-12-27T22:48:42.749Z",
       "error": null,
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
@@ -128,7 +128,7 @@
       "berth": "Fairview North",
       "cargo": "Container",
       "arrival": "12/23/2026 2059",
-      "departure": "12/29/2026 0100",
+      "departure": "12/28/2026 2200",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
