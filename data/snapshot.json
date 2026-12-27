@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T03:21:35.705Z",
-  "updatedAtLocal": "Dec 26, 2026, 8:21:35 p.m.",
+  "updatedAt": "2026-12-27T04:22:49.146Z",
+  "updatedAtLocal": "Dec 26, 2026, 9:22:49 p.m.",
   "timezone": "America/Vancouver",
   "feeds": {
     "prpa": {
       "ok": true,
       "count": 27,
-      "checkedAt": "2026-12-27T03:21:35.705Z",
+      "checkedAt": "2026-12-27T04:22:49.146Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
     "transportial": {
       "ok": false,
       "count": 0,
-      "checkedAt": "2026-12-27T03:21:35.705Z",
+      "checkedAt": "2026-12-27T04:22:49.146Z",
       "error": null,
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
