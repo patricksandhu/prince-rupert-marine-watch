@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": null,
+  "updatedAtLocal": "No successful collection yet",
+  "timezone": "America/Vancouver",
+  "feeds": {
+    "prpa": {"ok": false, "count": 0, "checkedAt": null, "error": "Waiting for the first GitHub Actions run", "url": "https://www.rupertport.com/arrivals-departures/"},
+    "transportial": {"ok": false, "count": 0, "checkedAt": null, "error": "Waiting for the first GitHub Actions run", "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"}
+  },
+  "counts": {"total": 0, "in_dock": 0, "anchored": 0, "inbound": 0, "departed": 0, "liveAisMatched": 0},
+  "vessels": [],
+  "notes": ["No data has been collected yet. An empty snapshot is not evidence of no vessel activity."]
+}
