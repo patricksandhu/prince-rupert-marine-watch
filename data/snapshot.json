@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T20:37:32.946Z",
-  "updatedAtLocal": "Dec 27, 2026, 1:37:32 p.m.",
+  "updatedAt": "2026-12-27T21:15:24.792Z",
+  "updatedAtLocal": "Dec 27, 2026, 2:15:24 p.m.",
   "timezone": "America/Vancouver",
   "feeds": {
     "prpa": {
       "ok": true,
-      "count": 27,
-      "checkedAt": "2026-12-27T20:37:32.946Z",
+      "count": 28,
+      "checkedAt": "2026-12-27T21:15:24.792Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
     "transportial": {
       "ok": false,
       "count": 0,
-      "checkedAt": "2026-12-27T20:37:32.946Z",
+      "checkedAt": "2026-12-27T21:15:24.792Z",
       "error": null,
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
   },
   "counts": {
-    "total": 27,
+    "total": 28,
     "in_dock": 4,
     "anchored": 4,
-    "inbound": 14,
+    "inbound": 15,
     "departed": 5,
     "liveAisMatched": 0
   },
@@ -466,7 +466,30 @@
       ]
     },
     {
-      "id": "MAERSKSTEPNICA-19",
+      "id": "ATLANTICRAVEN-19",
+      "name": "ATLANTIC RAVEN",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Anchorage 03a",
+      "cargo": "Miscellaneous",
+      "arrival": "12/29/2026 0800",
+      "departure": "12/31/2026 0800",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.299,
+      "lon": -130.376,
+      "locationVerified": true,
+      "locationLabel": "Anchorage 03",
+      "locationType": "published anchorage reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "MAERSKSTEPNICA-20",
       "name": "MAERSK STEPNICA",
       "status": "Pending",
       "category": "inbound",
@@ -489,7 +512,7 @@
       ]
     },
     {
-      "id": "BOGAINDAH-20",
+      "id": "BOGAINDAH-21",
       "name": "BOGA INDAH",
       "status": "Pending",
       "category": "inbound",
@@ -512,7 +535,7 @@
       ]
     },
     {
-      "id": "NAVIGATORCERES-21",
+      "id": "NAVIGATORCERES-22",
       "name": "NAVIGATOR CERES",
       "status": "Pending",
       "category": "inbound",
@@ -535,7 +558,7 @@
       ]
     },
     {
-      "id": "BERNINA-22",
+      "id": "BERNINA-23",
       "name": "BERNINA",
       "status": "Pending",
       "category": "inbound",
@@ -558,7 +581,7 @@
       ]
     },
     {
-      "id": "SAKIZAYAELEGANCE-23",
+      "id": "SAKIZAYAELEGANCE-24",
       "name": "SAKIZAYA ELEGANCE",
       "status": "Pending",
       "category": "inbound",
@@ -581,7 +604,7 @@
       ]
     },
     {
-      "id": "BELLESTELLA-24",
+      "id": "BELLESTELLA-25",
       "name": "BELLE STELLA",
       "status": "Pending",
       "category": "inbound",
@@ -604,7 +627,7 @@
       ]
     },
     {
-      "id": "MAERSKSTRALSUND-25",
+      "id": "MAERSKSTRALSUND-26",
       "name": "MAERSK STRALSUND",
       "status": "Pending",
       "category": "inbound",
@@ -627,7 +650,7 @@
       ]
     },
     {
-      "id": "GREENFIELD-26",
+      "id": "GREENFIELD-27",
       "name": "GREENFIELD",
       "status": "Pending",
       "category": "inbound",
