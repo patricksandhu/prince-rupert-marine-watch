@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T19:23:37.784Z",
-  "updatedAtLocal": "Dec 27, 2026, 12:23:37 p.m.",
+  "updatedAt": "2026-12-27T20:00:13.250Z",
+  "updatedAtLocal": "Dec 27, 2026, 1:00:13 p.m.",
   "timezone": "America/Vancouver",
   "feeds": {
     "prpa": {
       "ok": true,
-      "count": 26,
-      "checkedAt": "2026-12-27T19:23:37.784Z",
+      "count": 27,
+      "checkedAt": "2026-12-27T20:00:13.250Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
     "transportial": {
       "ok": false,
       "count": 0,
-      "checkedAt": "2026-12-27T19:23:37.784Z",
+      "checkedAt": "2026-12-27T20:00:13.250Z",
       "error": null,
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
   },
   "counts": {
-    "total": 26,
+    "total": 27,
     "in_dock": 4,
     "anchored": 4,
-    "inbound": 13,
+    "inbound": 14,
     "departed": 5,
     "liveAisMatched": 0
   },
@@ -535,7 +535,30 @@
       ]
     },
     {
-      "id": "SAKIZAYAELEGANCE-22",
+      "id": "BERNINA-22",
+      "name": "BERNINA",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Triple Island Pilot Station",
+      "cargo": "Wheat",
+      "arrival": "01/03/2027 1600",
+      "departure": "01/07/2027 0000",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Arrives to Triple Island Pilot Station",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "SAKIZAYAELEGANCE-23",
       "name": "SAKIZAYA ELEGANCE",
       "status": "Pending",
       "category": "inbound",
@@ -558,7 +581,7 @@
       ]
     },
     {
-      "id": "BELLESTELLA-23",
+      "id": "BELLESTELLA-24",
       "name": "BELLE STELLA",
       "status": "Pending",
       "category": "inbound",
@@ -581,7 +604,7 @@
       ]
     },
     {
-      "id": "MAERSKSTRALSUND-24",
+      "id": "MAERSKSTRALSUND-25",
       "name": "MAERSK STRALSUND",
       "status": "Pending",
       "category": "inbound",
@@ -604,7 +627,7 @@
       ]
     },
     {
-      "id": "GREENFIELD-25",
+      "id": "GREENFIELD-26",
       "name": "GREENFIELD",
       "status": "Pending",
       "category": "inbound",
