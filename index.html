@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101c2b"><meta name="description" content="Public-source marine operations overview for the Port of Prince Rupert.">
   <title>Prince Rupert Marine Watch</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -23,12 +23,43 @@
   <section class="panel schedule"><div class="panel-head"><div><h2>Port schedule</h2><p id="tableCount">Waiting for published data</p></div><input id="search" type="search" placeholder="Search vessel, berth or cargo"></div>
    <div class="table-scroll"><table><thead><tr><th>Vessel</th><th>Status</th><th>Berth / location</th><th>Cargo</th><th>Arrival</th><th>Departure</th></tr></thead><tbody id="vesselRows"><tr><td colspan="6" class="empty">No snapshot loaded yet.</td></tr></tbody></table></div>
   </section>
-  <section class="panel map-panel"><div class="panel-head"><div><h2>Port map</h2><p>Only locations supported by published berth / anchorage data are plotted.</p></div></div><div id="map"></div><div class="legend"><span><i class="key dock"></i> Berth</span><span><i class="key anchor"></i> Anchorage</span><span><i class="key terminal"></i> Terminal reference</span></div></section>
+   
+<section class="panel map-panel">
+  <div class="panel-head">
+    <div>
+      <h2>Prince Rupert – Live Vessel Map</h2>
+      <p>AIS vessel positions provided by VesselFinder.</p>
+    </div>
+  </div>
+
+  <div style="width:100%; min-height:550px; overflow:hidden;">
+
+    <script type="text/javascript">
+      var width = "100%";
+      var height = "550";
+      var latitude = "54.265";
+      var longitude = "-130.39";
+      var zoom = "11";
+      var names = true;
+    </script>
+
+    <script
+      type="text/javascript"
+      src="https://www.vesselfinder.com/aismap.js">
+    </script>
+
+  </div>
+
+  <p class="notice">
+    AIS information supplied by VesselFinder.
+    Coverage and reporting delays may vary.
+    Verify operational information through authoritative sources.
+  </p>
+</section>
  </div>
  <section class="panel source-panel"><div class="panel-head"><div><h2>Data-source health</h2><p>Feed status is separate from vessel counts.</p></div></div><div id="feedCards" class="feed-cards"><div class="feed">Snapshot status: checking…</div></div><p class="notice">This is a public-information awareness tool. It is not an official port, navigation, CBSA targeting, clearance or enforcement system. A missing or stale feed must not be interpreted as an absence of vessel activity.</p></section>
 </section>
 <section id="view-briefing" class="view"><div class="brief-head"><div><div class="eyebrow">PRINCE RUPERT · PUBLIC DATA</div><h2>Marine shift briefing</h2><p id="briefDate">Generated from the latest available snapshot.</p></div><div class="actions"><button id="copyBrief" class="button">Copy summary</button><button id="csvBtn" class="button">Export CSV</button><button id="printBtn" class="button primary">Print / Save PDF</button></div></div><div class="brief-grid"><article class="panel"><h3>Current overview</h3><div id="overview" class="brief-content">Waiting for data.</div></article><article class="panel"><h3>Source observations</h3><div id="sourceNotes" class="brief-content">Waiting for data.</div></article><article class="panel wide"><h3>Upcoming / active watchlist</h3><div id="watchlist" class="brief-content">Waiting for data.</div></article></div></section>
 </main>
 <footer><span>Independent public-source project · Not affiliated with PRPA or CBSA</span><span><a href="https://www.rupertport.com/arrivals-departures/" target="_blank" rel="noopener">PRPA arrivals &amp; departures ↗</a> · <a href="https://transportial.com/en-us/tools/freight-map/port/prince-rupert" target="_blank" rel="noopener">Transportial ↗</a></span></footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script src="./app.js"></script>
-</body></html>
+<script src="./app.js"></script></body></html>
