@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T23:28:43.835Z",
-  "updatedAtLocal": "Dec 27, 2026, 4:28:43 p.m.",
+  "updatedAt": "2026-12-28T00:03:37.938Z",
+  "updatedAtLocal": "Dec 27, 2026, 5:03:37 p.m.",
   "timezone": "America/Vancouver",
   "feeds": {
     "prpa": {
       "ok": true,
       "count": 28,
-      "checkedAt": "2026-12-27T23:28:43.835Z",
+      "checkedAt": "2026-12-28T00:03:37.938Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
     "transportial": {
       "ok": false,
       "count": 0,
-      "checkedAt": "2026-12-27T23:28:43.835Z",
+      "checkedAt": "2026-12-28T00:03:37.938Z",
       "error": null,
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
@@ -172,7 +172,7 @@
       "status": "Arrived",
       "category": "anchored",
       "berth": "Anchorage 06",
-      "cargo": "Metalurgical Coal",
+      "cargo": "Low Sulphur Marine Gas Oil (LSMGO), Metalurgical Coal",
       "arrival": "11/28/2026 1200",
       "departure": "12/27/2026 1600",
       "liveAis": false,
@@ -426,7 +426,7 @@
       "category": "inbound",
       "berth": "Arrives to Triple Island Pilot Station",
       "cargo": "Canola",
-      "arrival": "12/30/2026 0600",
+      "arrival": "12/29/2026 2030",
       "departure": "01/04/2027 2000",
       "liveAis": false,
       "mmsi": null,
@@ -495,7 +495,7 @@
       "category": "inbound",
       "berth": "Arrives to Fairview South",
       "cargo": "Container",
-      "arrival": "12/28/2026 1400",
+      "arrival": "12/28/2026 2000",
       "departure": "12/30/2026 1600",
       "liveAis": false,
       "mmsi": null,
