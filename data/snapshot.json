@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-28T12:16:17.895Z",
-  "updatedAtLocal": "Dec 28, 2026, 5:16:17 a.m.",
+  "updatedAt": "2026-12-28T13:40:04.300Z",
+  "updatedAtLocal": "Dec 28, 2026, 6:40:04 a.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
     "prpa": {
       "ok": true,
       "status": "ok",
-      "count": 28,
-      "checkedAt": "2026-12-28T12:16:17.895Z",
+      "count": 27,
+      "checkedAt": "2026-12-28T13:40:04.300Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,17 +17,17 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-28T12:16:17.895Z",
+      "checkedAt": "2026-12-28T13:40:04.300Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
   },
   "counts": {
-    "total": 28,
+    "total": 27,
     "in_dock": 4,
     "anchored": 4,
     "inbound": 14,
-    "departed": 6,
+    "departed": 5,
     "unknown": 0,
     "liveAisMatched": 0,
     "aisOnly": 0
@@ -41,7 +41,7 @@
       "berth": "Anchorage 04",
       "cargo": "Low Sulphur Marine Gas Oil (LSMGO), Fuel Oil",
       "arrival": "12/26/2026 0925",
-      "departure": "12/29/2026 1800",
+      "departure": "12/28/2026 1600",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
@@ -264,30 +264,7 @@
       ]
     },
     {
-      "id": "PORTIMABARI-10",
-      "name": "PORT IMABARI",
-      "status": "Departed",
-      "category": "departed",
-      "berth": "Triple Island Pilot Station",
-      "cargo": "Wheat",
-      "arrival": "12/05/2026 0810",
-      "departure": "12/23/2026 0600",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": null,
-      "lon": null,
-      "locationVerified": false,
-      "locationLabel": "Triple Island Pilot Station",
-      "locationType": "not mapped",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
-      "id": "THEHARMONY-11",
+      "id": "THEHARMONY-10",
       "name": "THE HARMONY",
       "status": "Departed",
       "category": "departed",
@@ -310,7 +287,7 @@
       ]
     },
     {
-      "id": "FRONTIERROSE-12",
+      "id": "FRONTIERROSE-11",
       "name": "FRONTIER ROSE",
       "status": "Departed",
       "category": "departed",
@@ -333,7 +310,7 @@
       ]
     },
     {
-      "id": "PAVOBRAVE-13",
+      "id": "PAVOBRAVE-12",
       "name": "PAVO BRAVE",
       "status": "Pending",
       "category": "inbound",
@@ -356,7 +333,7 @@
       ]
     },
     {
-      "id": "ANDONIS-14",
+      "id": "ANDONIS-13",
       "name": "ANDONIS",
       "status": "Pending",
       "category": "inbound",
@@ -379,7 +356,7 @@
       ]
     },
     {
-      "id": "LEGATOII-15",
+      "id": "LEGATOII-14",
       "name": "LEGATO II",
       "status": "Pending",
       "category": "inbound",
@@ -402,7 +379,7 @@
       ]
     },
     {
-      "id": "AQUAMARINEPROGRESSII-16",
+      "id": "AQUAMARINEPROGRESSII-15",
       "name": "AQUAMARINE PROGRESS II",
       "status": "Pending",
       "category": "inbound",
@@ -425,7 +402,7 @@
       ]
     },
     {
-      "id": "ANDREASJR-17",
+      "id": "ANDREASJR-16",
       "name": "ANDREAS JR",
       "status": "Pending",
       "category": "inbound",
@@ -448,7 +425,7 @@
       ]
     },
     {
-      "id": "NAVIGATORCETO-18",
+      "id": "NAVIGATORCETO-17",
       "name": "NAVIGATOR CETO",
       "status": "Pending",
       "category": "inbound",
@@ -471,7 +448,7 @@
       ]
     },
     {
-      "id": "ATLANTICRAVEN-19",
+      "id": "ATLANTICRAVEN-18",
       "name": "ATLANTIC RAVEN",
       "status": "Pending",
       "category": "anchored",
@@ -494,7 +471,7 @@
       ]
     },
     {
-      "id": "MAERSKSTEPNICA-20",
+      "id": "MAERSKSTEPNICA-19",
       "name": "MAERSK STEPNICA",
       "status": "Pending",
       "category": "inbound",
@@ -517,7 +494,7 @@
       ]
     },
     {
-      "id": "BOGAINDAH-21",
+      "id": "BOGAINDAH-20",
       "name": "BOGA INDAH",
       "status": "Pending",
       "category": "inbound",
@@ -540,7 +517,7 @@
       ]
     },
     {
-      "id": "NAVIGATORCERES-22",
+      "id": "NAVIGATORCERES-21",
       "name": "NAVIGATOR CERES",
       "status": "Pending",
       "category": "inbound",
@@ -563,7 +540,7 @@
       ]
     },
     {
-      "id": "BERNINA-23",
+      "id": "BERNINA-22",
       "name": "BERNINA",
       "status": "Pending",
       "category": "inbound",
@@ -586,7 +563,7 @@
       ]
     },
     {
-      "id": "SAKIZAYAELEGANCE-24",
+      "id": "SAKIZAYAELEGANCE-23",
       "name": "SAKIZAYA ELEGANCE",
       "status": "Pending",
       "category": "inbound",
@@ -609,7 +586,7 @@
       ]
     },
     {
-      "id": "BELLESTELLA-25",
+      "id": "BELLESTELLA-24",
       "name": "BELLE STELLA",
       "status": "Pending",
       "category": "inbound",
@@ -632,7 +609,7 @@
       ]
     },
     {
-      "id": "MAERSKSTRALSUND-26",
+      "id": "MAERSKSTRALSUND-25",
       "name": "MAERSK STRALSUND",
       "status": "Pending",
       "category": "inbound",
@@ -655,7 +632,7 @@
       ]
     },
     {
-      "id": "GREENFIELD-27",
+      "id": "GREENFIELD-26",
       "name": "GREENFIELD",
       "status": "Pending",
       "category": "inbound",
