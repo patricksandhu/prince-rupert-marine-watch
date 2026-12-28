@@ -1,35 +1,339 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-12-28T03:21:12.983Z",
-  "updatedAtLocal": "Dec 27, 2026, 8:21:12 p.m.",
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-28T03:50:06.187Z",
+  "updatedAtLocal": "Dec 27, 2026, 8:50:06 p.m.",
   "timezone": "America/Vancouver",
+  "health": "error",
   "feeds": {
     "prpa": {
       "ok": true,
-      "count": 9,
-      "checkedAt": "2026-12-28T03:21:12.983Z",
+      "status": "ok",
+      "count": 28,
+      "checkedAt": "2026-12-28T03:50:06.187Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
     "transportial": {
       "ok": false,
+      "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-28T03:21:12.983Z",
-      "error": null,
+      "checkedAt": "2026-12-28T03:50:06.187Z",
+      "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
   },
   "counts": {
-    "total": 9,
-    "in_dock": 0,
-    "anchored": 0,
-    "inbound": 9,
-    "departed": 0,
-    "liveAisMatched": 0
+    "total": 28,
+    "in_dock": 4,
+    "anchored": 4,
+    "inbound": 14,
+    "departed": 6,
+    "unknown": 0,
+    "liveAisMatched": 0,
+    "aisOnly": 0
   },
   "vessels": [
     {
-      "id": "PAVOBRAVE-0",
+      "id": "BBCONYX-0",
+      "name": "BBC ONYX",
+      "status": "Arrived",
+      "category": "anchored",
+      "berth": "Anchorage 04",
+      "cargo": "Low Sulphur Marine Gas Oil (LSMGO), Fuel Oil",
+      "arrival": "12/26/2026 0925",
+      "departure": "12/29/2026 1800",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.294,
+      "lon": -130.382,
+      "locationVerified": true,
+      "locationLabel": "Anchorage 04",
+      "locationType": "published anchorage reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "KONAEXPLORER-1",
+      "name": "KONA EXPLORER",
+      "status": "Arrived",
+      "category": "anchored",
+      "berth": "Anchorage 15",
+      "cargo": "Metalurgical Coal",
+      "arrival": "12/26/2026 0624",
+      "departure": "01/02/2027 0000",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Anchorage 15",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "STARGALAXY-2",
+      "name": "STAR GALAXY",
+      "status": "Arrived",
+      "category": "in_dock",
+      "berth": "Westview Terminal",
+      "cargo": "Wood Pellets",
+      "arrival": "12/26/2026 0124",
+      "departure": "01/02/2027 0000",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.2954,
+      "lon": -130.3515,
+      "locationVerified": true,
+      "locationLabel": "Westview Terminal",
+      "locationType": "published berth reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "KOULITSA2-3",
+      "name": "KOULITSA 2",
+      "status": "Arrived",
+      "category": "in_dock",
+      "berth": "Trigon Pacific Terminal",
+      "cargo": "Petroleum Coke",
+      "arrival": "12/23/2026 2238",
+      "departure": "12/30/2026 0000",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.2206,
+      "lon": -130.3248,
+      "locationVerified": true,
+      "locationLabel": "Trigon Pacific Terminal",
+      "locationType": "published berth reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "COSCOEUROPE-4",
+      "name": "COSCO EUROPE",
+      "status": "Arrived",
+      "category": "in_dock",
+      "berth": "Fairview North",
+      "cargo": "Container",
+      "arrival": "12/23/2026 2059",
+      "departure": "12/28/2026 2200",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.2902,
+      "lon": -130.3545,
+      "locationVerified": true,
+      "locationLabel": "Fairview North",
+      "locationType": "published berth reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "SEADUTY-5",
+      "name": "SEADUTY",
+      "status": "Arrived",
+      "category": "in_dock",
+      "berth": "Prince Rupert Grain",
+      "cargo": "Wheat",
+      "arrival": "12/19/2026 1942",
+      "departure": "12/29/2026 2000",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.2294,
+      "lon": -130.3272,
+      "locationVerified": true,
+      "locationLabel": "Prince Rupert Grain",
+      "locationType": "published berth reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "CORONAROYAL-6",
+      "name": "CORONA ROYAL",
+      "status": "Arrived",
+      "category": "anchored",
+      "berth": "Anchorage 25",
+      "cargo": "Low Sulphur Marine Gas Oil (LSMGO), Thermal Coal, Gas Oil / Diesel",
+      "arrival": "01/19/2026 1228",
+      "departure": "01/01/2027 2359",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.198,
+      "lon": -130.51,
+      "locationVerified": true,
+      "locationLabel": "Anchorage 25",
+      "locationType": "published anchorage reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "MSCDENISSEX-7",
+      "name": "MSC DENISSE X",
+      "status": "Departed",
+      "category": "departed",
+      "berth": "Triple Island Pilot Station",
+      "cargo": "Container",
+      "arrival": "12/21/2026 1130",
+      "departure": "12/24/2026 0038",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Triple Island Pilot Station",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "ORIENTPRIDE-8",
+      "name": "ORIENT PRIDE",
+      "status": "Departed",
+      "category": "departed",
+      "berth": "Triple Island Pilot Station",
+      "cargo": "None",
+      "arrival": "12/18/2026 1140",
+      "departure": "12/26/2026 0430",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Triple Island Pilot Station",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "GASWISDOM-9",
+      "name": "GAS WISDOM",
+      "status": "Departed",
+      "category": "departed",
+      "berth": "Triple Island Pilot Station",
+      "cargo": "L.P. Gas",
+      "arrival": "12/15/2026 1640",
+      "departure": "12/26/2026 1355",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Triple Island Pilot Station",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "PORTIMABARI-10",
+      "name": "PORT IMABARI",
+      "status": "Departed",
+      "category": "departed",
+      "berth": "Triple Island Pilot Station",
+      "cargo": "Wheat",
+      "arrival": "12/05/2026 0810",
+      "departure": "12/23/2026 0600",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Triple Island Pilot Station",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "THEHARMONY-11",
+      "name": "THE HARMONY",
+      "status": "Departed",
+      "category": "departed",
+      "berth": "Triple Island Pilot Station",
+      "cargo": "Low Sulphur Marine Gas Oil (LSMGO), Metalurgical Coal",
+      "arrival": "11/28/2026 1200",
+      "departure": "12/27/2026 1600",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Triple Island Pilot Station",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "FRONTIERROSE-12",
+      "name": "FRONTIER ROSE",
+      "status": "Departed",
+      "category": "departed",
+      "berth": "Triple Island Pilot Station",
+      "cargo": "Low Sulphur Marine Gas Oil (LSMGO), Metalurgical Coal",
+      "arrival": "11/18/2026 1300",
+      "departure": "12/23/2026 1948",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Triple Island Pilot Station",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "PAVOBRAVE-13",
       "name": "PAVO BRAVE",
       "status": "Pending",
       "category": "inbound",
@@ -52,7 +356,7 @@
       ]
     },
     {
-      "id": "ANDONIS-1",
+      "id": "ANDONIS-14",
       "name": "ANDONIS",
       "status": "Pending",
       "category": "inbound",
@@ -75,7 +379,7 @@
       ]
     },
     {
-      "id": "LEGATOII-2",
+      "id": "LEGATOII-15",
       "name": "LEGATO II",
       "status": "Pending",
       "category": "inbound",
@@ -98,7 +402,7 @@
       ]
     },
     {
-      "id": "AQUAMARINEPROGRESSII-3",
+      "id": "AQUAMARINEPROGRESSII-16",
       "name": "AQUAMARINE PROGRESS II",
       "status": "Pending",
       "category": "inbound",
@@ -121,7 +425,7 @@
       ]
     },
     {
-      "id": "ANDREASJR-4",
+      "id": "ANDREASJR-17",
       "name": "ANDREAS JR",
       "status": "Pending",
       "category": "inbound",
@@ -144,7 +448,7 @@
       ]
     },
     {
-      "id": "NAVIGATORCETO-5",
+      "id": "NAVIGATORCETO-18",
       "name": "NAVIGATOR CETO",
       "status": "Pending",
       "category": "inbound",
@@ -167,10 +471,10 @@
       ]
     },
     {
-      "id": "ATLANTICRAVEN-6",
+      "id": "ATLANTICRAVEN-19",
       "name": "ATLANTIC RAVEN",
       "status": "Pending",
-      "category": "inbound",
+      "category": "anchored",
       "berth": "Arrives to Anchorage 03a",
       "cargo": "Miscellaneous",
       "arrival": "12/29/2026 0800",
@@ -190,7 +494,7 @@
       ]
     },
     {
-      "id": "MAERSKSTEPNICA-7",
+      "id": "MAERSKSTEPNICA-20",
       "name": "MAERSK STEPNICA",
       "status": "Pending",
       "category": "inbound",
@@ -213,7 +517,7 @@
       ]
     },
     {
-      "id": "BOGAINDAH-8",
+      "id": "BOGAINDAH-21",
       "name": "BOGA INDAH",
       "status": "Pending",
       "category": "inbound",
@@ -234,11 +538,152 @@
       "sources": [
         "PRPA"
       ]
+    },
+    {
+      "id": "NAVIGATORCERES-22",
+      "name": "NAVIGATOR CERES",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Watson Island Bulk Terminal",
+      "cargo": "L.P. Gas",
+      "arrival": "01/04/2027 0100",
+      "departure": "01/10/2027 1500",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.2348,
+      "lon": -130.2896,
+      "locationVerified": true,
+      "locationLabel": "Watson Island Bulk Terminal",
+      "locationType": "published berth reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "BERNINA-23",
+      "name": "BERNINA",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Triple Island Pilot Station",
+      "cargo": "Wheat",
+      "arrival": "01/03/2027 1600",
+      "departure": "01/07/2027 0000",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Arrives to Triple Island Pilot Station",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "SAKIZAYAELEGANCE-24",
+      "name": "SAKIZAYA ELEGANCE",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Triple Island Pilot Station",
+      "cargo": "Metalurgical Coal",
+      "arrival": "01/03/2027 1200",
+      "departure": "01/10/2027 1700",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Arrives to Triple Island Pilot Station",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "BELLESTELLA-25",
+      "name": "BELLE STELLA",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Triple Island Pilot Station",
+      "cargo": "Logs",
+      "arrival": "01/02/2027 1200",
+      "departure": "01/12/2027 0000",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Arrives to Triple Island Pilot Station",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "MAERSKSTRALSUND-26",
+      "name": "MAERSK STRALSUND",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Fairview South",
+      "cargo": "Container",
+      "arrival": "01/02/2027 0200",
+      "departure": "01/06/2027 0000",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.2836,
+      "lon": -130.3528,
+      "locationVerified": true,
+      "locationLabel": "Fairview South",
+      "locationType": "published berth reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "GREENFIELD-27",
+      "name": "GREENFIELD",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Fairview South",
+      "cargo": "Container",
+      "arrival": "01/01/2027 2000",
+      "departure": "01/08/2027 0000",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.2836,
+      "lon": -130.3528,
+      "locationVerified": true,
+      "locationLabel": "Fairview South",
+      "locationType": "published berth reference",
+      "sources": [
+        "PRPA"
+      ]
     }
   ],
   "notes": [
-    "Map coordinates are displayed only when supported by a named PRPA berth/anchorage reference or an actual coordinate in the AIS data.",
-    "A berth or anchorage reference is not an independently verified live GPS position.",
-    "A missing or failed feed must not be interpreted as no vessel activity."
+    "A failed feed must never be interpreted as zero vessel activity.",
+    "An empty feed means extraction succeeded but returned no vessels.",
+    "Map coordinates are shown only for named PRPA berth or anchorage references or actual AIS coordinates.",
+    "Published berth and anchorage coordinates are reference locations, not independently verified GPS positions.",
+    "AIS-only observations are not confirmed PRPA arrivals or departures.",
+    "Unknown classifications must not be silently counted as inbound."
   ]
 }
