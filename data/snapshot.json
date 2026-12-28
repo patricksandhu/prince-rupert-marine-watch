@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T01:27:05.432Z",
-  "updatedAtLocal": "Dec 27, 2026, 6:27:05 p.m.",
+  "updatedAt": "2026-12-28T02:26:05.612Z",
+  "updatedAtLocal": "Dec 27, 2026, 7:26:05 p.m.",
   "timezone": "America/Vancouver",
   "feeds": {
     "prpa": {
       "ok": true,
       "count": 28,
-      "checkedAt": "2026-12-28T01:27:05.432Z",
+      "checkedAt": "2026-12-28T02:26:05.612Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
     "transportial": {
       "ok": false,
       "count": 0,
-      "checkedAt": "2026-12-28T01:27:05.432Z",
+      "checkedAt": "2026-12-28T02:26:05.612Z",
       "error": null,
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
@@ -22,9 +22,9 @@
   "counts": {
     "total": 28,
     "in_dock": 4,
-    "anchored": 4,
+    "anchored": 3,
     "inbound": 15,
-    "departed": 5,
+    "departed": 6,
     "liveAisMatched": 0
   },
   "vessels": [
@@ -167,30 +167,7 @@
       ]
     },
     {
-      "id": "THEHARMONY-6",
-      "name": "THE HARMONY",
-      "status": "Arrived",
-      "category": "anchored",
-      "berth": "Anchorage 06",
-      "cargo": "Low Sulphur Marine Gas Oil (LSMGO), Metalurgical Coal",
-      "arrival": "11/28/2026 1200",
-      "departure": "12/27/2026 1600",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": 54.281,
-      "lon": -130.394,
-      "locationVerified": true,
-      "locationLabel": "Anchorage 06",
-      "locationType": "published anchorage reference",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
-      "id": "CORONAROYAL-7",
+      "id": "CORONAROYAL-6",
       "name": "CORONA ROYAL",
       "status": "Arrived",
       "category": "anchored",
@@ -213,7 +190,7 @@
       ]
     },
     {
-      "id": "MSCDENISSEX-8",
+      "id": "MSCDENISSEX-7",
       "name": "MSC DENISSE X",
       "status": "Departed",
       "category": "departed",
@@ -236,7 +213,7 @@
       ]
     },
     {
-      "id": "ORIENTPRIDE-9",
+      "id": "ORIENTPRIDE-8",
       "name": "ORIENT PRIDE",
       "status": "Departed",
       "category": "departed",
@@ -259,7 +236,7 @@
       ]
     },
     {
-      "id": "GASWISDOM-10",
+      "id": "GASWISDOM-9",
       "name": "GAS WISDOM",
       "status": "Departed",
       "category": "departed",
@@ -282,7 +259,7 @@
       ]
     },
     {
-      "id": "PORTIMABARI-11",
+      "id": "PORTIMABARI-10",
       "name": "PORT IMABARI",
       "status": "Departed",
       "category": "departed",
@@ -290,6 +267,29 @@
       "cargo": "Wheat",
       "arrival": "12/05/2026 0810",
       "departure": "12/23/2026 0600",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Triple Island Pilot Station",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "THEHARMONY-11",
+      "name": "THE HARMONY",
+      "status": "Departed",
+      "category": "departed",
+      "berth": "Triple Island Pilot Station",
+      "cargo": "Low Sulphur Marine Gas Oil (LSMGO), Metalurgical Coal",
+      "arrival": "11/28/2026 1200",
+      "departure": "12/27/2026 1600",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
