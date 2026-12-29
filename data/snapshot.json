@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-29T10:03:31.598Z",
-  "updatedAtLocal": "Dec 29, 2026, 3:03:31 a.m.",
+  "updatedAt": "2026-12-29T11:01:49.623Z",
+  "updatedAtLocal": "Dec 29, 2026, 4:01:49 a.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
@@ -9,7 +9,7 @@
       "ok": true,
       "status": "ok",
       "count": 25,
-      "checkedAt": "2026-12-29T10:03:31.598Z",
+      "checkedAt": "2026-12-29T11:01:49.623Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,17 +17,17 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-29T10:03:31.598Z",
+      "checkedAt": "2026-12-29T11:01:49.623Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
   },
   "counts": {
     "total": 25,
-    "in_dock": 5,
+    "in_dock": 4,
     "anchored": 4,
     "inbound": 12,
-    "departed": 4,
+    "departed": 5,
     "unknown": 0,
     "liveAisMatched": 0,
     "aisOnly": 0
@@ -126,30 +126,7 @@
       ]
     },
     {
-      "id": "COSCOEUROPE-4",
-      "name": "COSCO EUROPE",
-      "status": "Arrived",
-      "category": "in_dock",
-      "berth": "Fairview North",
-      "cargo": "Container",
-      "arrival": "12/23/2026 2059",
-      "departure": "12/29/2026 0004",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": 54.2902,
-      "lon": -130.3545,
-      "locationVerified": true,
-      "locationLabel": "Fairview North",
-      "locationType": "published berth reference",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
-      "id": "SEADUTY-5",
+      "id": "SEADUTY-4",
       "name": "SEADUTY",
       "status": "Arrived",
       "category": "in_dock",
@@ -172,7 +149,7 @@
       ]
     },
     {
-      "id": "CORONAROYAL-6",
+      "id": "CORONAROYAL-5",
       "name": "CORONA ROYAL",
       "status": "Arrived",
       "category": "anchored",
@@ -195,7 +172,7 @@
       ]
     },
     {
-      "id": "BBCONYX-7",
+      "id": "BBCONYX-6",
       "name": "BBC ONYX",
       "status": "Departed",
       "category": "departed",
@@ -203,6 +180,29 @@
       "cargo": "Low Sulphur Marine Gas Oil (LSMGO), Fuel Oil, Very Low Sulfur Fuel Oil (VLSFO)",
       "arrival": "12/26/2026 0925",
       "departure": "12/28/2026 1600",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Triple Island Pilot Station",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "COSCOEUROPE-7",
+      "name": "COSCO EUROPE",
+      "status": "Departed",
+      "category": "departed",
+      "berth": "Triple Island Pilot Station",
+      "cargo": "Container",
+      "arrival": "12/23/2026 2059",
+      "departure": "12/29/2026 0004",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
