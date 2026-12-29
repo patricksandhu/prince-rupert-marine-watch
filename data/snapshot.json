@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-29T12:53:33.961Z",
-  "updatedAtLocal": "Dec 29, 2026, 5:53:33 a.m.",
+  "updatedAt": "2026-12-29T13:55:45.768Z",
+  "updatedAtLocal": "Dec 29, 2026, 6:55:45 a.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
@@ -9,7 +9,7 @@
       "ok": true,
       "status": "ok",
       "count": 25,
-      "checkedAt": "2026-12-29T12:53:33.961Z",
+      "checkedAt": "2026-12-29T13:55:45.768Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,7 +17,7 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-29T12:53:33.961Z",
+      "checkedAt": "2026-12-29T13:55:45.768Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
@@ -110,7 +110,7 @@
       "berth": "Trigon Pacific Terminal",
       "cargo": "Petroleum Coke",
       "arrival": "12/23/2026 2238",
-      "departure": "12/29/2026 0006",
+      "departure": "12/29/2026 1200",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
