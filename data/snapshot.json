@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-29T17:29:13.667Z",
-  "updatedAtLocal": "Dec 29, 2026, 10:29:13 a.m.",
+  "updatedAt": "2026-12-29T18:15:12.063Z",
+  "updatedAtLocal": "Dec 29, 2026, 11:15:12 a.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
     "prpa": {
       "ok": true,
       "status": "ok",
-      "count": 25,
-      "checkedAt": "2026-12-29T17:29:13.667Z",
+      "count": 26,
+      "checkedAt": "2026-12-29T18:15:12.063Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,14 +17,14 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-29T17:29:13.667Z",
+      "checkedAt": "2026-12-29T18:15:12.063Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
   },
   "counts": {
-    "total": 25,
-    "in_dock": 4,
+    "total": 26,
+    "in_dock": 5,
     "anchored": 4,
     "inbound": 12,
     "departed": 5,
@@ -34,7 +34,30 @@
   },
   "vessels": [
     {
-      "id": "ATLANTICRAVEN-0",
+      "id": "NAVIGATORCETO-0",
+      "name": "NAVIGATOR CETO",
+      "status": "Arrived",
+      "category": "in_dock",
+      "berth": "Inbound to Watson Island Bulk Terminal",
+      "cargo": "L.P. Gas",
+      "arrival": "12/29/2026 1028",
+      "departure": "01/02/2027 0300",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.2348,
+      "lon": -130.2896,
+      "locationVerified": true,
+      "locationLabel": "Watson Island Bulk Terminal",
+      "locationType": "published berth reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "ATLANTICRAVEN-1",
       "name": "ATLANTIC RAVEN",
       "status": "Arrived",
       "category": "anchored",
@@ -57,7 +80,7 @@
       ]
     },
     {
-      "id": "MAERSKSTEPNICA-1",
+      "id": "MAERSKSTEPNICA-2",
       "name": "MAERSK STEPNICA",
       "status": "Arrived",
       "category": "in_dock",
@@ -80,7 +103,7 @@
       ]
     },
     {
-      "id": "KONAEXPLORER-2",
+      "id": "KONAEXPLORER-3",
       "name": "KONA EXPLORER",
       "status": "Arrived",
       "category": "anchored",
@@ -103,7 +126,7 @@
       ]
     },
     {
-      "id": "STARGALAXY-3",
+      "id": "STARGALAXY-4",
       "name": "STAR GALAXY",
       "status": "Arrived",
       "category": "in_dock",
@@ -126,7 +149,7 @@
       ]
     },
     {
-      "id": "KOULITSA2-4",
+      "id": "KOULITSA2-5",
       "name": "KOULITSA 2",
       "status": "Arrived",
       "category": "in_dock",
@@ -149,7 +172,7 @@
       ]
     },
     {
-      "id": "SEADUTY-5",
+      "id": "SEADUTY-6",
       "name": "SEADUTY",
       "status": "Arrived",
       "category": "in_dock",
@@ -172,7 +195,7 @@
       ]
     },
     {
-      "id": "CORONAROYAL-6",
+      "id": "CORONAROYAL-7",
       "name": "CORONA ROYAL",
       "status": "Arrived",
       "category": "anchored",
@@ -195,7 +218,7 @@
       ]
     },
     {
-      "id": "BBCONYX-7",
+      "id": "BBCONYX-8",
       "name": "BBC ONYX",
       "status": "Departed",
       "category": "departed",
@@ -218,7 +241,7 @@
       ]
     },
     {
-      "id": "COSCOEUROPE-8",
+      "id": "COSCOEUROPE-9",
       "name": "COSCO EUROPE",
       "status": "Departed",
       "category": "departed",
@@ -241,7 +264,7 @@
       ]
     },
     {
-      "id": "ORIENTPRIDE-9",
+      "id": "ORIENTPRIDE-10",
       "name": "ORIENT PRIDE",
       "status": "Departed",
       "category": "departed",
@@ -264,7 +287,7 @@
       ]
     },
     {
-      "id": "GASWISDOM-10",
+      "id": "GASWISDOM-11",
       "name": "GAS WISDOM",
       "status": "Departed",
       "category": "departed",
@@ -287,7 +310,7 @@
       ]
     },
     {
-      "id": "THEHARMONY-11",
+      "id": "THEHARMONY-12",
       "name": "THE HARMONY",
       "status": "Departed",
       "category": "departed",
@@ -310,7 +333,7 @@
       ]
     },
     {
-      "id": "PAVOBRAVE-12",
+      "id": "PAVOBRAVE-13",
       "name": "PAVO BRAVE",
       "status": "Pending",
       "category": "inbound",
@@ -333,7 +356,7 @@
       ]
     },
     {
-      "id": "ANDONIS-13",
+      "id": "ANDONIS-14",
       "name": "ANDONIS",
       "status": "Pending",
       "category": "inbound",
@@ -356,7 +379,7 @@
       ]
     },
     {
-      "id": "LEGATOII-14",
+      "id": "LEGATOII-15",
       "name": "LEGATO II",
       "status": "Pending",
       "category": "inbound",
@@ -379,7 +402,7 @@
       ]
     },
     {
-      "id": "AQUAMARINEPROGRESSII-15",
+      "id": "AQUAMARINEPROGRESSII-16",
       "name": "AQUAMARINE PROGRESS II",
       "status": "Pending",
       "category": "inbound",
@@ -402,7 +425,7 @@
       ]
     },
     {
-      "id": "ANDREASJR-16",
+      "id": "ANDREASJR-17",
       "name": "ANDREAS JR",
       "status": "Pending",
       "category": "anchored",
@@ -420,29 +443,6 @@
       "locationVerified": true,
       "locationLabel": "Anchorage 06",
       "locationType": "published anchorage reference",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
-      "id": "NAVIGATORCETO-17",
-      "name": "NAVIGATOR CETO",
-      "status": "Pending",
-      "category": "inbound",
-      "berth": "Arrives to Watson Island Bulk Terminal",
-      "cargo": "L.P. Gas",
-      "arrival": "12/29/2026 1040",
-      "departure": "01/02/2027 0300",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": 54.2348,
-      "lon": -130.2896,
-      "locationVerified": true,
-      "locationLabel": "Watson Island Bulk Terminal",
-      "locationType": "published berth reference",
       "sources": [
         "PRPA"
       ]
@@ -494,7 +494,30 @@
       ]
     },
     {
-      "id": "BERNINA-20",
+      "id": "CARAVELLE-20",
+      "name": "CARAVELLE",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Triple Island Pilot Station",
+      "cargo": "L.P. Gas",
+      "arrival": "01/03/2027 1800",
+      "departure": "01/15/2027 1700",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Arrives to Triple Island Pilot Station",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "BERNINA-21",
       "name": "BERNINA",
       "status": "Pending",
       "category": "inbound",
@@ -517,7 +540,7 @@
       ]
     },
     {
-      "id": "SAKIZAYAELEGANCE-21",
+      "id": "SAKIZAYAELEGANCE-22",
       "name": "SAKIZAYA ELEGANCE",
       "status": "Pending",
       "category": "inbound",
@@ -540,7 +563,7 @@
       ]
     },
     {
-      "id": "BELLESTELLA-22",
+      "id": "BELLESTELLA-23",
       "name": "BELLE STELLA",
       "status": "Pending",
       "category": "inbound",
@@ -563,7 +586,7 @@
       ]
     },
     {
-      "id": "MAERSKSTRALSUND-23",
+      "id": "MAERSKSTRALSUND-24",
       "name": "MAERSK STRALSUND",
       "status": "Pending",
       "category": "inbound",
@@ -586,7 +609,7 @@
       ]
     },
     {
-      "id": "GREENFIELD-24",
+      "id": "GREENFIELD-25",
       "name": "GREENFIELD",
       "status": "Pending",
       "category": "inbound",
