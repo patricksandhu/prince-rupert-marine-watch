@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-29T20:15:50.246Z",
-  "updatedAtLocal": "Dec 29, 2026, 1:15:50 p.m.",
+  "updatedAt": "2026-12-29T21:15:28.056Z",
+  "updatedAtLocal": "Dec 29, 2026, 2:15:28 p.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
@@ -9,7 +9,7 @@
       "ok": true,
       "status": "ok",
       "count": 26,
-      "checkedAt": "2026-12-29T20:15:50.246Z",
+      "checkedAt": "2026-12-29T21:15:28.056Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,7 +17,7 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-29T20:15:50.246Z",
+      "checkedAt": "2026-12-29T21:15:28.056Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
@@ -38,7 +38,7 @@
       "name": "NAVIGATOR CETO",
       "status": "Arrived",
       "category": "in_dock",
-      "berth": "Inbound to Watson Island Bulk Terminal",
+      "berth": "Watson Island Bulk Terminal",
       "cargo": "L.P. Gas",
       "arrival": "12/29/2026 1028",
       "departure": "01/02/2027 0300",
@@ -61,7 +61,7 @@
       "name": "ATLANTIC RAVEN",
       "status": "Arrived",
       "category": "anchored",
-      "berth": "Inbound to Anchorage 03a",
+      "berth": "Anchorage 03a",
       "cargo": "Miscellaneous",
       "arrival": "12/29/2026 1001",
       "departure": "12/31/2026 0800",
