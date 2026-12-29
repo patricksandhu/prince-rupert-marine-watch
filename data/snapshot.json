@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-29T05:28:01.908Z",
-  "updatedAtLocal": "Dec 28, 2026, 10:28:01 p.m.",
+  "updatedAt": "2026-12-29T06:52:09.855Z",
+  "updatedAtLocal": "Dec 28, 2026, 11:52:09 p.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
@@ -9,7 +9,7 @@
       "ok": true,
       "status": "ok",
       "count": 26,
-      "checkedAt": "2026-12-29T05:28:01.908Z",
+      "checkedAt": "2026-12-29T06:52:09.855Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,7 +17,7 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-29T05:28:01.908Z",
+      "checkedAt": "2026-12-29T06:52:09.855Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
@@ -38,7 +38,7 @@
       "name": "MAERSK STEPNICA",
       "status": "Arrived",
       "category": "in_dock",
-      "berth": "Inbound to Fairview South",
+      "berth": "Fairview South",
       "cargo": "Container",
       "arrival": "12/28/2026 1949",
       "departure": "12/30/2026 1600",
