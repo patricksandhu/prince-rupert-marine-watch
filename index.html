@@ -4,234 +4,188 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="Public-source marine operations overview for the Port of Prince Rupert.">
-
-  <title>Prince Rupert Marine Dashboard</title>
-
+  <meta name="theme-color" content="#080d14">
+  <title>Prince Rupert Marine Watch</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
-
 <body>
-
 <header class="topbar">
-
   <div class="brand">
-     <div class="anchor">🚢</div>
+    <div class="compass">✥</div>
     <div>
-      <div class="eyebrow">SOURCE MONITOR</div>
-      <h1>PRINCE RUPERT <span>MARINE DASHBOARD</span></h1>
-      <p>Vessel movements · Vessel schedule · Shift briefing</p>
+      <div class="eyebrow">PUBLIC-SOURCE PORT MONITOR</div>
+      <h1>Prince Rupert Marine Watch</h1>
     </div>
   </div>
-
-  <div class="health">
-    <span id="healthDot" class="dot"></span>
-
-    <div>
-      <strong id="healthText">Loading data status</strong>
-      <small id="updatedText">Waiting for snapshot</small>
-    </div>
-
-    <button id="reloadBtn" class="button">↻ Reload</button>
+  <div class="top-actions">
+    <span id="health" class="health">Connecting…</span>
+    <button id="reload" class="button">Refresh data</button>
   </div>
-
 </header>
 
-<nav class="tabs">
-  <button class="tab active" data-view="operations">Operations &amp; Map</button>
-  <button class="tab" data-view="briefing">Daily briefing</button>
-  <span class="source-state" id="sourceState">Source status: checking</span>
-</nav>
+<main class="page">
+  <nav class="tabs" aria-label="Dashboard sections">
+    <button class="tab active" data-tab="operations">Operations &amp; Map</button>
+    <button class="tab" data-tab="briefing">Daily Briefing</button>
+    <button class="tab" data-tab="risk">Personal Risk Register</button>
+  </nav>
 
-<main>
+  <section id="operations" class="view active">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">PORT ACTIVITY</div>
+        <h2>Vessel overview</h2>
+      </div>
+      <div id="updated" class="muted">Waiting for snapshot…</div>
+    </div>
 
-<section id="view-operations" class="view active">
+    <div class="kpis">
+      <article class="kpi"><span>In port</span><strong id="count-port">—</strong></article>
+      <article class="kpi"><span>Inbound</span><strong id="count-inbound">—</strong></article>
+      <article class="kpi"><span>Anchored</span><strong id="count-anchored">—</strong></article>
+      <article class="kpi"><span>Departed</span><strong id="count-departed">—</strong></article>
+      <article class="kpi"><span>Total listed</span><strong id="count-total">—</strong></article>
+    </div>
 
-  <div class="kpis">
-
-    <button class="kpi active" data-filter="all">
-      <small>Scheduled / tracked</small>
-      <b id="countAll">—</b>
-    </button>
-
-    <button class="kpi" data-filter="in_dock">
-      <small>In dock / berth</small>
-      <b id="countDock">—</b>
-    </button>
-
-    <button class="kpi" data-filter="anchored">
-      <small>At anchor</small>
-      <b id="countAnchor">—</b>
-    </button>
-
-    <button class="kpi" data-filter="inbound">
-      <small>Pending / inbound</small>
-      <b id="countInbound">—</b>
-    </button>
-
-    <button class="kpi" data-filter="departed">
-      <small>Departed</small>
-      <b id="countDeparted">—</b>
-    </button>
-
-  </div>
-
-  <div class="layout">
-
-    <section class="panel schedule">
-
+    <div class="panel">
       <div class="panel-head">
         <div>
-          <h2>Port schedule</h2>
-          <p id="tableCount">Waiting for published data</p>
+          <h2>Vessel schedule</h2>
+          <p class="muted">Public-source vessel information. Counts are calculated from the current snapshot.</p>
         </div>
-
-        <input id="search" type="search" placeholder="Search vessel, berth or cargo">
+        <input id="search" type="search" placeholder="Search vessel, berth, cargo…" aria-label="Search vessels">
       </div>
-
-      <div class="table-scroll">
+      <div class="table-wrap">
         <table>
-
           <thead>
             <tr>
               <th>Vessel</th>
               <th>Status</th>
               <th>Berth / location</th>
-              <th>Cargo</th>
+              <th>Origin</th>
               <th>Arrival</th>
               <th>Departure</th>
             </tr>
           </thead>
-
-          <tbody id="vesselRows">
-            <tr>
-              <td colspan="6" class="empty">No snapshot loaded yet.</td>
-            </tr>
+          <tbody id="vessel-rows">
+            <tr><td colspan="6" class="empty">Loading vessel data…</td></tr>
           </tbody>
-
         </table>
       </div>
+    </div>
 
-    </section>
-
-    <section class="panel map-panel">
-
+    <div class="panel">
       <div class="panel-head">
         <div>
-          <h2>Prince Rupert – Live Vessel Map</h2>
-          <p>AIS vessel positions provided by VesselFinder.</p>
+          <h2>AIS vessel map</h2>
+          <p class="muted">Live AIS map provided by VesselFinder.</p>
         </div>
+        <a class="text-link" href="https://www.vesselfinder.com/" target="_blank" rel="noopener">Open VesselFinder ↗</a>
       </div>
 
-      <div style="width:100%; min-height:550px; overflow:hidden;">
-
+      <div class="map-frame" aria-label="VesselFinder live AIS map">
         <script type="text/javascript">
+          // VesselFinder map centred on Prince Rupert.
           var width = "100%";
-          var height = "550";
-          var latitude = "54.265";
-          var longitude = "-130.39";
-          var zoom = "11";
+          var height = "430";
+          var latitude = "54.315";
+          var longitude = "-130.320";
+          var zoom = "8";
           var names = true;
         </script>
-
         <script
           type="text/javascript"
           src="https://www.vesselfinder.com/aismap.js">
         </script>
-
-      </div>
-
-      <p class="notice">
-        AIS information supplied by VesselFinder.
-        Coverage and reporting delays may vary.
-        Verify operational information through authoritative sources.
-      </p>
-
-    </section>
-
-  </div>
-
-  <section class="panel source-panel">
-
-    <div class="panel-head">
-      <div>
-        <h2>Data-source health</h2>
-        <p>Feed status is separate from vessel counts.</p>
       </div>
     </div>
 
-    <div id="feedCards" class="feed-cards">
-      <div class="feed">Snapshot status: checking…</div>
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Source health</h2>
+          <p class="muted">Snapshot and collection status.</p>
+        </div>
+      </div>
+      <div id="source-health" class="source-health">Waiting for data…</div>
     </div>
-
-    <p class="notice">
-      This is a testing tool. It is not an official port, navigation, targeting, clearance or enforcement system.
-      A missing or stale feed must not be interpreted as an absence of vessel activity.
-    </p>
-
   </section>
 
-</section>
+  <section id="briefing" class="view">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">PORT INTELLIGENCE</div>
+        <h2>Daily briefing</h2>
+      </div>
+      <div class="actions">
+        <button id="copy-brief" class="button">Copy briefing</button>
+        <button id="print-brief" class="button secondary">Print</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Current activity</h2>
+      <p id="brief-summary" class="brief-summary">Waiting for the latest public snapshot.</p>
+      <div id="brief-observations" class="observations"></div>
+    </div>
+  </section>
 
-<section id="view-briefing" class="view">
-
-  <div class="brief-head">
-
-    <div>
-      <div class="eyebrow">PRINCE RUPERT · PUBLIC DATA</div>
-      <h2>Marine shift briefing</h2>
-      <p id="briefDate">Generated from the latest available snapshot.</p>
+  <section id="risk" class="view">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">LOCAL TO THIS BROWSER</div>
+        <h2>Personal vessel risk register</h2>
+        <p class="muted">Your ratings are stored in this browser only. They are not sent to GitHub or shared with other visitors.</p>
+      </div>
+      <button id="export-risk" class="button">Export my ratings (CSV)</button>
     </div>
 
-    <div class="actions">
-      <button id="copyBrief" class="button">Copy summary</button>
-      <button id="csvBtn" class="button">Export CSV</button>
-      <button id="printBtn" class="button primary">Print / Save PDF</button>
+    <div class="notice">
+      <strong>Important:</strong>
+      These are personal user-assigned labels, not official CBSA or any other agency risk assessments.
+      Do not enter sensitive or operationally restricted information.
+      Browser data can be lost if site data is cleared and is not encrypted or synced.
     </div>
 
-  </div>
+    <div class="risk-counts">
+      <article class="kpi"><span><i class="dot high"></i> High</span><strong id="risk-high">0</strong></article>
+      <article class="kpi"><span><i class="dot medium"></i> Medium</span><strong id="risk-medium">0</strong></article>
+      <article class="kpi"><span><i class="dot low"></i> Low</span><strong id="risk-low">0</strong></article>
+      <article class="kpi"><span>Not rated</span><strong id="risk-unrated">0</strong></article>
+    </div>
 
-  <div class="brief-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Rate vessels</h2>
+          <p class="muted">Select a rating for each vessel. Your choices remain on this computer and browser.</p>
+        </div>
+        <input id="risk-search" type="search" placeholder="Search vessels…" aria-label="Search risk register">
+      </div>
 
-    <article class="panel">
-      <h3>Current overview</h3>
-      <div id="overview" class="brief-content">Waiting for data.</div>
-    </article>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Vessel</th>
+              <th>IMO / MMSI</th>
+              <th>Current status</th>
+              <th>Personal rating</th>
+              <th>Personal note (optional)</th>
+            </tr>
+          </thead>
+          <tbody id="risk-rows">
+            <tr><td colspan="5" class="empty">Waiting for vessel data…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-    <article class="panel">
-      <h3>Source observations</h3>
-      <div id="sourceNotes" class="brief-content">Waiting for data.</div>
-    </article>
-
-    <article class="panel wide">
-      <h3>Upcoming / active watchlist</h3>
-      <div id="watchlist" class="brief-content">Waiting for data.</div>
-    </article>
-
-  </div>
-
-</section>
-
+  <footer>
+    Public-source information only · Times shown as supplied by source data · Prince Rupert, British Columbia
+  </footer>
 </main>
 
-<footer>
-
-  <span>Independent public-source project</span>
-
-  <span>
-    <a href="https://www.rupertport.com/arrivals-departures/" target="_blank" rel="noopener">
-      PRPA arrivals &amp; departures ↗
-    </a>
-    ·
-    <a href="https://transportial.com/en-us/tools/freight-map/port/prince-rupert" target="_blank" rel="noopener">
-      Transportial ↗
-    </a>
-  </span>
-
-</footer>
-
 <script src="./app.js"></script>
-
 </body>
 </html>
