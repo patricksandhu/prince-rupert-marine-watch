@@ -1,515 +1,135 @@
-
 (() => {
-  const DATA_URL = './data/snapshot.json';
-  const REFRESH_INTERVAL = 60 * 1000; // 60 seconds
-  const STALE_AFTER = 30 * 60 * 1000; // 30 minutes
-
-  const state = {
-    data: null,
-    filter: 'all',
-    query: '',
-    map: null,
-    markers: null,
-    terminalLayer: null,
-    loading: false,
-    lastChecked: null,
-    refreshTimer: null
-  };
-
+  "use strict";
+  const DATA_URL = "./data/snapshot.json";
+  const STORAGE_KEY = "princeRupertMarineWatch.personalRisk.v1";
+  const REFRESH_MS = 60000;
+  let vessels = [];
+  let snapshot = null;
+  let riskStore = readRiskStore();
   const $ = id => document.getElementById(id);
-
-  const esc = value =>
-    String(value ?? '').replace(/[&<>"']/g, c => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    }[c]));
-
-  const labels = {
-    in_dock: 'In port / alongside',
-    anchored: 'At anchor',
-    inbound: 'Inbound',
-    departed: 'Departed',
-    unknown: 'Unconfirmed'
-  };
-
-  const terminalRefs = [
-    ['Fairview North', 54.2902, -130.3545],
-    ['Fairview South', 54.2836, -130.3528],
-    ['Westview Terminal', 54.2954, -130.3515],
-    ['Prince Rupert Grain', 54.2294, -130.3272],
-    ['Trigon Pacific Terminal', 54.2206, -130.3248],
-    ['Watson Island Bulk Terminal', 54.2348, -130.2896],
-    ['AltaGas Ridley Island', 54.2155, -130.3195],
-    ['Northland Cruise Terminal', 54.3118, -130.3325]
-  ];
-
-  function getSnapshotAge(data) {
-    const timestamp = data?.updatedAt;
-    if (!timestamp) return null;
-
-    const parsed = new Date(timestamp).getTime();
-    if (!Number.isFinite(parsed)) return null;
-
-    return Math.max(0, Date.now() - parsed);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const first = (...values) => values.find(v => v !== undefined && v !== null && String(v).trim() !== "");
+  function readRiskStore(){ try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch { return {}; } }
+  function saveRiskStore(){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(riskStore)); } catch(e) { alert("This browser could not save your ratings. Check browser storage settings."); } }
+  function vesselKey(v){
+    const imo = first(v.imo,v.IMO,v.imo_number,v.imoNumber);
+    const mmsi = first(v.mmsi,v.MMSI);
+    const name = first(v.name,v.vessel_name,v.ship_name,"Unknown vessel");
+    return imo ? "imo:"+String(imo).replace(/\D/g,"") : mmsi ? "mmsi:"+String(mmsi).replace(/\D/g,"") : "name:"+String(name).trim().toLowerCase();
   }
-
-  function formatAge(age) {
-    if (age === null) return 'unknown';
-    const minutes = Math.floor(age / 60000);
-
-    if (minutes < 1) return 'less than a minute';
-    if (minutes < 60) return `${minutes} minute(s)`;
-
-    const hours = Math.floor(minutes / 60);
-    const remainingMinutes = minutes % 60;
-
-    return `${hours} hour(s) ${remainingMinutes} minute(s)`;
+  function getName(v){return first(v.name,v.vessel_name,v.ship_name,v.vessel,v.title,"Unknown vessel");}
+  function getStatus(v){
+    const raw = String(first(v.status,v.movement_status,v.state,v.category,"unknown")).toLowerCase().replace(/[_-]+/g," ");
+    if(/depart|sailed|outbound|left port/.test(raw)) return "departed";
+    if(/anchor|anchorage|at anchor/.test(raw)) return "anchored";
+    if(/inbound|approach|arriv|expected|en route|incoming/.test(raw)) return "inbound";
+    if(/port|berth|dock|alongside|in dock|in port/.test(raw)) return "in port";
+    return raw;
   }
-
-  function updateHealth() {
-    if (!state.data) return;
-
-    const d = state.data;
-    const prpaOK = Boolean(d.feeds?.prpa?.ok);
-    const age = getSnapshotAge(d);
-    const stale = age === null || age > STALE_AFTER;
-
-    let message = 'PRPA snapshot available';
-    let healthy = true;
-
-    if (stale) {
-      message = `WARNING: Snapshot is stale (${formatAge(age)} old)`;
-      healthy = false;
-    } else if (!prpaOK) {
-      message = 'WARNING: PRPA feed unavailable';
-      healthy = false;
-    }
-
-    if (state.lastChecked && !stale && prpaOK) {
-      message += ' · Automatic refresh enabled';
-    }
-
-    $('healthDot').className = 'dot ' + (healthy ? 'ok' : 'bad');
-    $('healthText').textContent = message;
-
-    const updated = d.updatedAtLocal || d.updatedAt || 'unknown';
-    const checked = state.lastChecked
-      ? state.lastChecked.toLocaleTimeString('en-CA', {
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          timeZone: 'America/Vancouver'
-        })
-      : 'not checked';
-
-    $('updatedText').textContent =
-      `Snapshot: ${updated} · ${d.timezone || 'America/Vancouver'} · Last browser check: ${checked}`;
-
-    $('sourceState').textContent =
-      `PRPA ${prpaOK ? 'OK' : 'DOWN'} · AIS ${d.feeds?.transportial?.ok ? 'OK' : 'UNAVAILABLE'}`;
-  }
-
-  function initMap() {
-    if (!window.L || !$('map')) return;
-
-    state.map = L.map('map').setView([54.265, -130.39], 11);
-
-    L.tileLayer(
-      'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-      {
-        attribution: '© OpenStreetMap © CARTO',
-        maxZoom: 18
+  function uniqueVessels(input){
+    const map = new Map();
+    for(const v of input){
+      if(!v || typeof v !== "object") continue;
+      const key = vesselKey(v);
+      if(!map.has(key)) map.set(key,v);
+      else {
+        const old = map.get(key);
+        // Prefer the entry with more populated fields; retain a single row per vessel.
+        const score = x => Object.values(x).filter(y=>y!==null && y!==undefined && y!=="").length;
+        if(score(v)>score(old)) map.set(key,v);
       }
-    ).addTo(state.map);
-
-    L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', {
-      attribution: '© OpenSeaMap',
-      opacity: 0.7,
-      maxZoom: 18
-    }).addTo(state.map);
-
-    state.markers = L.layerGroup().addTo(state.map);
-    state.terminalLayer = L.layerGroup().addTo(state.map);
-
-    terminalRefs.forEach(([name, lat, lon]) => {
-      L.circleMarker([lat, lon], {
-        radius: 5,
-        color: '#e5d5ff',
-        fillColor: '#a879e8',
-        fillOpacity: 0.9
-      })
-        .bindTooltip(name)
-        .addTo(state.terminalLayer);
-    });
-  }
-
-  function visible() {
-    const all = state.data?.vessels || [];
-
-    return all.filter(v =>
-      (state.filter === 'all' || v.category === state.filter) &&
-      (!state.query ||
-        [
-          v.name,
-          v.status,
-          v.berth,
-          v.cargo,
-          v.mmsi
-        ].join(' ').toLowerCase().includes(state.query))
-    );
-  }
-
-  function render() {
-    if (!state.data) return;
-
-    const d = state.data;
-    const c = d.counts || {};
-
-    $('countAll').textContent = c.total ?? d.vessels.length;
-    $('countDock').textContent = c.in_dock ?? 0;
-    $('countAnchor').textContent = c.anchored ?? 0;
-    $('countInbound').textContent = c.inbound ?? 0;
-    $('countDeparted').textContent = c.departed ?? 0;
-
-    const rows = visible();
-
-    $('tableCount').textContent =
-      `Showing ${rows.length} of ${d.vessels.length} vessel records`;
-
-    $('vesselRows').innerHTML = rows.length
-      ? rows.map(v => `
-          <tr>
-            <td>
-              <strong>${esc(v.name)}</strong>
-              ${v.liveAis ? '<small class="ais-tag"> · AIS match</small>' : ''}
-            </td>
-            <td>
-              <span class="status ${esc(v.category)}">
-                ${esc(labels[v.category] || v.status || 'Unconfirmed')}
-              </span>
-            </td>
-            <td>${esc(v.berth || 'Unassigned')}</td>
-            <td>${esc(v.cargo || 'Unspecified')}</td>
-            <td>${esc(v.arrival || '—')}</td>
-            <td>${esc(v.departure || '—')}</td>
-          </tr>
-        `).join('')
-      : '<tr><td colspan="6" class="empty">No records match this filter. This is not evidence that no vessels are present.</td></tr>';
-
-    if (state.markers) {
-      state.markers.clearLayers();
-
-      rows.forEach(v => {
-        if (
-          !Number.isFinite(v.lat) ||
-          !Number.isFinite(v.lon) ||
-          !v.locationVerified
-        ) return;
-
-        const col =
-          v.category === 'anchored' ? '#efb34f' :
-          v.category === 'in_dock' ? '#65b8ee' :
-          v.category === 'departed' ? '#999999' :
-          '#43c69a';
-
-        L.circleMarker([v.lat, v.lon], {
-          radius: 7,
-          color: '#0b1420',
-          weight: 1.5,
-          fillColor: col,
-          fillOpacity: 0.95
-        })
-          .bindPopup(
-            `<b>${esc(v.name)}</b><br>${esc(v.berth)}<br>` +
-            '<small>Berth/anchorage reference only — not live GPS.</small>'
-          )
-          .addTo(state.markers);
-      });
     }
-
-    const feeds = d.feeds || {};
-
-    const feedNames = [
-      ['PRPA schedule', feeds.prpa],
-      ['Transportial AIS enrichment', feeds.transportial],
-      ['Snapshot', {
-        ok: getSnapshotAge(d) !== null &&
-            getSnapshotAge(d) <= STALE_AFTER,
-        count: d.vessels.length,
-        updatedAt: d.updatedAt
-      }]
-    ];
-
-    $('feedCards').innerHTML = feedNames.map(([name, feed]) => `
-      <div class="feed">
-        <strong>
-          <span class="dot ${feed?.ok ? 'ok' : 'bad'}"></span>
-          ${esc(name)}
-        </strong>
-        <small>
-          ${feed?.ok ? 'Available' : 'Unavailable / not verified'}
-          · ${esc(feed?.count ?? '—')} records<br>
-          ${esc(feed?.checkedAt || feed?.updatedAt || 'No successful check recorded')}
-        </small>
-      </div>
-    `).join('');
-
-    updateHealth();
-    renderBriefing();
+    return [...map.values()];
   }
-
-  function renderBriefing() {
-    const d = state.data;
-    const c = d.counts || {};
-
-    $('briefDate').textContent =
-      `Snapshot generated ${d.updatedAtLocal || d.updatedAt || 'at an unknown time'} · Times follow the source's published format.`;
-
-    $('overview').innerHTML = `
-      <ul>
-        <li><b>${c.total ?? d.vessels.length}</b> vessel records in this snapshot.</li>
-        <li><b>${c.in_dock ?? 0}</b> classified in port / alongside.</li>
-        <li><b>${c.anchored ?? 0}</b> classified at anchor.</li>
-        <li><b>${c.inbound ?? 0}</b> classified inbound.</li>
-        <li><b>${c.departed ?? 0}</b> classified departed.</li>
-      </ul>
-    `;
-
-    $('sourceNotes').innerHTML = `
-      <ul>
-        <li>PRPA schedule: <b>${d.feeds?.prpa?.ok ? 'available' : 'unavailable'}</b> (${d.feeds?.prpa?.count ?? 0} parsed records).</li>
-        <li>Transportial enrichment: <b>${d.feeds?.transportial?.ok ? 'available' : 'unavailable'}</b> (${d.feeds?.transportial?.count ?? 0} parsed records).</li>
-        <li>Snapshot created by GitHub Actions. Scheduled runs can be delayed by GitHub.</li>
-        <li>Vessel dots on the map represent published berth/anchorage references, not AIS GPS positions.</li>
-      </ul>
-    `;
-
-    const watch = (d.vessels || [])
-      .filter(v => ['inbound', 'anchored', 'in_dock'].includes(v.category))
-      .slice(0, 25);
-
-    $('watchlist').innerHTML = watch.length
-      ? `
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Vessel</th>
-                <th>Status</th>
-                <th>Location</th>
-                <th>Arrival</th>
-                <th>Departure</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${watch.map(v => `
-                <tr>
-                  <td>${esc(v.name)}</td>
-                  <td>${esc(labels[v.category] || v.status)}</td>
-                  <td>${esc(v.berth)}</td>
-                  <td>${esc(v.arrival || '—')}</td>
-                  <td>${esc(v.departure || '—')}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      `
-      : 'No active records in this snapshot. Check source health before drawing conclusions.';
+  function extractVessels(data){
+    const candidates = Array.isArray(data) ? data :
+      [data?.vessels,data?.ships,data?.schedule,data?.arrivals,data?.departures,data?.data?.vessels,data?.data?.ships].find(Array.isArray);
+    return uniqueVessels(candidates || []);
   }
-
-  async function load(options = {}) {
-    const silent = options.silent === true;
-
-    if (state.loading) return;
-
-    state.loading = true;
-
-    if (!silent) {
-      $('healthText').textContent = 'Loading published snapshot';
-    }
-
-    try {
-      const response = await fetch(
-        `${DATA_URL}?t=${Date.now()}`,
-        { cache: 'no-store' }
-      );
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-
-      const data = await response.json();
-
-      if (!Array.isArray(data.vessels)) {
-        throw new Error('Snapshot format is invalid');
-      }
-
-      state.data = data;
-      state.lastChecked = new Date();
-
+  function counts(){
+    const c={"in port":0,inbound:0,anchored:0,departed:0};
+    for(const v of vessels){const s=getStatus(v);if(s in c)c[s]++;}
+    return c;
+  }
+  function renderKpis(){
+    const c=counts();
+    $("count-port").textContent=c["in port"];
+    $("count-inbound").textContent=c.inbound;
+    $("count-anchored").textContent=c.anchored;
+    $("count-departed").textContent=c.departed;
+    $("count-total").textContent=vessels.length;
+  }
+  function vesselRows(list){
+    if(!list.length)return '<tr><td colspan="6" class="empty">No vessels match this search.</td></tr>';
+    return list.map(v=>`<tr><td><strong>${esc(getName(v))}</strong></td><td><span class="status">${esc(getStatus(v))}</span></td><td>${esc(first(v.berth,v.location,v.anchorage,v.port_location,"â€”"))}</td><td>${esc(first(v.origin,v.last_port,v.from,"â€”"))}</td><td>${esc(first(v.arrival,v.eta,v.arrival_time,"â€”"))}</td><td>${esc(first(v.departure,v.etd,v.departure_time,"â€”"))}</td></tr>`).join("");
+  }
+  function renderSchedule(){
+    const q=$("search").value.trim().toLowerCase();
+    $("vessel-rows").innerHTML=vesselRows(vessels.filter(v=>JSON.stringify(v).toLowerCase().includes(q)));
+  }
+  function renderRisk(){
+    const q=$("risk-search").value.trim().toLowerCase();
+    const visible=vessels.filter(v=>JSON.stringify(v).toLowerCase().includes(q));
+    let totals={high:0,medium:0,low:0,unrated:0};
+    for(const v of vessels){const r=riskStore[vesselKey(v)]?.rating;if(r in totals)totals[r]++;else totals.unrated++;}
+    $("risk-high").textContent=totals.high;$("risk-medium").textContent=totals.medium;$("risk-low").textContent=totals.low;$("risk-unrated").textContent=totals.unrated;
+    $("risk-rows").innerHTML=visible.length?visible.map(v=>{
+      const key=vesselKey(v), saved=riskStore[key]||{}, id=esc(key);
+      const ident=first(v.imo,v.IMO,v.imo_number,v.mmsi,v.MMSI,"â€”");
+      return `<tr><td><strong>${esc(getName(v))}</strong></td><td>${esc(ident)}</td><td>${esc(getStatus(v))}</td><td><select class="rating" data-risk="${id}" aria-label="Personal rating for ${esc(getName(v))}"><option value="">Not rated</option><option value="high" ${saved.rating==="high"?"selected":""}>ðŸ”´ High</option><option value="medium" ${saved.rating==="medium"?"selected":""}>ðŸŸ¡ Medium</option><option value="low" ${saved.rating==="low"?"selected":""}>ðŸŸ¢ Low</option></select></td><td><input class="note-input" data-note="${id}" maxlength="300" placeholder="Personal noteâ€¦" value="${esc(saved.note||"")}"></td></tr>`;
+    }).join(""):'<tr><td colspan="5" class="empty">No vessels match this search.</td></tr>';
+    $("risk-rows").querySelectorAll("[data-risk]").forEach(el=>el.addEventListener("change",()=>{const k=el.dataset.risk;riskStore[k]=riskStore[k]||{};riskStore[k].rating=el.value;saveRiskStore();renderRiskCountsOnly();}));
+    $("risk-rows").querySelectorAll("[data-note]").forEach(el=>el.addEventListener("change",()=>{const k=el.dataset.note;riskStore[k]=riskStore[k]||{};riskStore[k].note=el.value;saveRiskStore();}));
+  }
+  function renderRiskCountsOnly(){
+    const c={high:0,medium:0,low:0,unrated:0};
+    for(const v of vessels){const r=riskStore[vesselKey(v)]?.rating;if(r in c)c[r]++;else c.unrated++;}
+    $("risk-high").textContent=c.high;$("risk-medium").textContent=c.medium;$("risk-low").textContent=c.low;$("risk-unrated").textContent=c.unrated;
+  }
+  function renderBriefing(){
+    const c=counts(), updated=first(snapshot?.generated_at,snapshot?.updated_at,snapshot?.timestamp,snapshot?.last_updated);
+    $("brief-summary").textContent=`The current snapshot lists ${vessels.length} unique vessels: ${c["in port"]} in port, ${c.inbound} inbound, ${c.anchored} anchored and ${c.departed} departed.`;
+    $("brief-observations").textContent=updated?`Snapshot timestamp: ${updated}`:"Snapshot timestamp was not supplied in the data.";
+  }
+  function renderHealth(){
+    const updated=first(snapshot?.generated_at,snapshot?.updated_at,snapshot?.timestamp,snapshot?.last_updated);
+    $("health").textContent="Snapshot loaded";
+    $("updated").textContent=updated?`Source timestamp: ${updated}`:`Last checked: ${new Date().toLocaleString()}`;
+    $("source-health").textContent=`Loaded ${vessels.length} unique vessel records from ${DATA_URL}. Browser checked at ${new Date().toLocaleString()}.`;
+  }
+  function render(){renderKpis();renderSchedule();renderRisk();renderBriefing();renderHealth();}
+  async function load(){
+    $("health").textContent="Refreshingâ€¦";
+    try{
+      const response=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});
+      if(!response.ok)throw new Error("HTTP "+response.status);
+      snapshot=await response.json();vessels=extractVessels(snapshot);
       render();
-
-    } catch (error) {
-      console.error('Marine Watch refresh failed:', error);
-
-      if (state.data) {
-        $('healthDot').className = 'dot bad';
-        $('healthText').textContent =
-          `Refresh failed: ${error.message}. Showing last available snapshot.`;
-
-        updateHealth();
-
-        $('healthDot').className = 'dot bad';
-        $('healthText').textContent =
-          `Refresh failed: ${error.message}. Showing last available snapshot.`;
-
-      } else {
-        $('healthDot').className = 'dot bad';
-        $('healthText').textContent = 'Unable to load snapshot';
-        $('updatedText').textContent = error.message;
-
-        $('vesselRows').innerHTML =
-          '<tr><td colspan="6" class="empty">Data snapshot unavailable. Try Reload or check the GitHub Actions workflow.</td></tr>';
-
-        $('feedCards').textContent = 'No snapshot is available.';
-      }
-
-    } finally {
-      state.loading = false;
+    }catch(e){
+      $("health").textContent="Data unavailable";
+      $("source-health").textContent=`Could not load ${DATA_URL}: ${e.message}. Check that data/snapshot.json exists and is valid JSON.`;
+      if(!vessels.length)$("vessel-rows").innerHTML='<tr><td colspan="6" class="empty">Unable to load snapshot.json.</td></tr>';
     }
   }
-
-  function startAutomaticRefresh() {
-    if (state.refreshTimer) {
-      clearInterval(state.refreshTimer);
-    }
-
-    state.refreshTimer = setInterval(() => {
-      if (document.visibilityState === 'visible') {
-        load({ silent: true });
-      }
-    }, REFRESH_INTERVAL);
+  function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"';}
+  function downloadCsv(name,rows){
+    const csv=rows.map(r=>r.map(csvCell).join(",")).join("\r\n");
+    const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
   }
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') {
-      load({ silent: true });
-    }
-  });
-
-  function exportCsv() {
-    if (!state.data) return;
-
-    const columns = [
-      'name',
-      'status',
-      'category',
-      'berth',
-      'cargo',
-      'arrival',
-      'departure',
-      'mmsi',
-      'liveAis',
-      'locationVerified'
-    ];
-
-    const quote = value =>
-      `"${String(value ?? '').replace(/"/g, '""')}"`;
-
-    const csv = [
-      columns.join(','),
-      ...state.data.vessels.map(v =>
-        columns.map(key => quote(v[key])).join(',')
-      )
-    ].join('\r\n');
-
-    const link = document.createElement('a');
-    const url = URL.createObjectURL(
-      new Blob([csv], { type: 'text/csv;charset=utf-8' })
-    );
-
-    link.href = url;
-    link.download = 'prince-rupert-vessel-snapshot.csv';
-    link.click();
-
-    URL.revokeObjectURL(url);
+  function exportRisk(){
+    const rows=[["Vessel","IMO","MMSI","Status","Personal rating","Personal note"]];
+    vessels.forEach(v=>{const r=riskStore[vesselKey(v)]||{};rows.push([getName(v),first(v.imo,v.IMO,v.imo_number,""),first(v.mmsi,v.MMSI,""),getStatus(v),r.rating||"Not rated",r.note||""]);});
+    downloadCsv("prince-rupert-personal-risk-register.csv",rows);
   }
-
-  function copyBrief() {
-    const d = state.data;
-    if (!d) return;
-
-    const c = d.counts || {};
-
-    const briefing = `
-PRINCE RUPERT MARINE SHIFT BRIEFING
-Snapshot: ${d.updatedAtLocal || d.updatedAt}
-Vessel records: ${c.total ?? 0}
-In port / alongside: ${c.in_dock ?? 0}
-At anchor: ${c.anchored ?? 0}
-Inbound: ${c.inbound ?? 0}
-Departed: ${c.departed ?? 0}
-PRPA feed: ${d.feeds?.prpa?.ok ? 'available' : 'unavailable'}
-AIS enrichment: ${d.feeds?.transportial?.ok ? 'available' : 'unavailable'}
-
-Public-source situational awareness only. Verify all information in authoritative systems.
-`.trim();
-
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(briefing)
-        .then(() => alert('Briefing copied.'))
-        .catch(() => alert(briefing));
-    } else {
-      alert(briefing);
-    }
+  function switchTab(name){
+    document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+    document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));
   }
-
-  document.querySelectorAll('.tab').forEach(button => {
-    button.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(item =>
-        item.classList.toggle('active', item === button)
-      );
-
-      document.querySelectorAll('.view').forEach(view =>
-        view.classList.toggle(
-          'active',
-          view.id === `view-${button.dataset.view}`
-        )
-      );
-
-      if (button.dataset.view === 'operations' && state.map) {
-        setTimeout(() => state.map.invalidateSize(), 100);
-      }
-    });
-  });
-
-  document.querySelectorAll('.kpi').forEach(button => {
-    button.addEventListener('click', () => {
-      state.filter = button.dataset.filter;
-
-      document.querySelectorAll('.kpi').forEach(item =>
-        item.classList.toggle('active', item === button)
-      );
-
-      render();
-    });
-  });
-
-  $('search').addEventListener('input', event => {
-    state.query = event.target.value.toLowerCase().trim();
-    render();
-  });
-
-  $('reloadBtn').addEventListener('click', () => load());
-  $('csvBtn').addEventListener('click', exportCsv);
-  $('copyBrief').addEventListener('click', copyBrief);
-  $('printBtn').addEventListener('click', () => window.print());
-
-  initMap();
-  load();
-  startAutomaticRefresh();
+  document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+  $("reload").addEventListener("click",load);$("search").addEventListener("input",renderSchedule);$("risk-search").addEventListener("input",renderRisk);
+  $("export-risk").addEventListener("click",exportRisk);
+  $("copy-brief").addEventListener("click",()=>navigator.clipboard?.writeText($("brief-summary").textContent).then(()=>alert("Briefing copied."),()=>alert("Copy was not available in this browser.")));
+  $("print-brief").addEventListener("click",()=>window.print());
+  load();setInterval(load,REFRESH_MS);
 })();
