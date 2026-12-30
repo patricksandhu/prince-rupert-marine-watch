@@ -310,3 +310,42 @@
     );
     $("brief-summary").textContent = `The current snapshot lists ${vessels.length} unique vessels: ${c["in port"]} in port, ${c.inbound} inbound, ${c.anchored} anchored, and ${c.departed} departed.`;
     $("brief-observations").textContent = updated
+      ? `Last snapshot update: ${updated}.`
+      : "No timestamp was provided with this snapshot.";
+  }
+
+  function renderAll() {
+    renderKpis();
+    renderSchedule();
+    renderRisk();
+    renderBriefing();
+  }
+
+  async function loadSnapshot() {
+    try {
+      const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      snapshot = data;
+      vessels = extractVessels(data);
+      renderAll();
+    } catch (err) {
+      const el = $("brief-observations");
+      if (el) {
+        el.textContent = `Could not refresh snapshot (${err.message}).`;
+      }
+    }
+  }
+
+  function init() {
+    const searchEl = $("search");
+    if (searchEl) {
+      searchEl.addEventListener("input", renderSchedule);
+    }
+
+    const riskSearchEl = $("risk-search");
+    if (riskSearchEl) {
+      riskSearchEl.addEventListener("input", () => renderRisk(true));
+    }
+
+    const
