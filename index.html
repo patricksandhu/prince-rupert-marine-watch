@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -11,26 +10,26 @@
 <body>
 <header class="topbar">
   <div class="brand">
-    <div class="compass">✥</div>
+    <div class="compass" aria-hidden="true">✥</div>
     <div>
       <div class="eyebrow">PUBLIC-SOURCE PORT MONITOR</div>
       <h1>Prince Rupert Marine Watch</h1>
     </div>
   </div>
   <div class="top-actions">
-    <span id="health" class="health">Connecting…</span>
-    <button id="reload" class="button">Refresh data</button>
+    <span id="health" class="health" role="status" aria-live="polite">Connecting…</span>
+    <button id="reload" type="button" class="button">Refresh data</button>
   </div>
 </header>
 
 <main class="page">
-  <nav class="tabs" aria-label="Dashboard sections">
-    <button class="tab active" data-tab="operations">Operations &amp; Map</button>
-    <button class="tab" data-tab="briefing">Daily Briefing</button>
-    <button class="tab" data-tab="risk">Personal Risk Register</button>
+  <nav class="tabs" role="tablist" aria-label="Dashboard sections">
+    <button id="tab-operations" type="button" class="tab active" role="tab" aria-selected="true" aria-controls="operations" data-tab="operations">Operations &amp; Map</button>
+    <button id="tab-briefing" type="button" class="tab" role="tab" aria-selected="false" aria-controls="briefing" data-tab="briefing">Daily Briefing</button>
+    <button id="tab-risk" type="button" class="tab" role="tab" aria-selected="false" aria-controls="risk" data-tab="risk">Personal Risk Register</button>
   </nav>
 
-  <section id="operations" class="view active">
+  <section id="operations" class="view active" role="tabpanel" aria-labelledby="tab-operations">
     <div class="section-head">
       <div>
         <div class="eyebrow">PORT ACTIVITY</div>
@@ -40,11 +39,11 @@
     </div>
 
     <div class="kpis">
-      <article class="kpi"><span>In port</span><strong id="count-port">—</strong></article>
-      <article class="kpi"><span>Inbound</span><strong id="count-inbound">—</strong></article>
-      <article class="kpi"><span>Anchored</span><strong id="count-anchored">—</strong></article>
-      <article class="kpi"><span>Departed</span><strong id="count-departed">—</strong></article>
-      <article class="kpi"><span>Total listed</span><strong id="count-total">—</strong></article>
+      <article class="kpi kpi-in-port"><span>In port</span><strong id="count-port">—</strong></article>
+      <article class="kpi kpi-inbound"><span>Inbound</span><strong id="count-inbound">—</strong></article>
+      <article class="kpi kpi-anchored"><span>Anchored</span><strong id="count-anchored">—</strong></article>
+      <article class="kpi kpi-departed"><span>Departed</span><strong id="count-departed">—</strong></article>
+      <article class="kpi kpi-total"><span>Total listed</span><strong id="count-total">—</strong></article>
     </div>
 
     <div class="panel">
@@ -53,7 +52,7 @@
           <h2>Vessel schedule</h2>
           <p class="muted">Public-source vessel information. Counts are calculated from the current snapshot.</p>
         </div>
-        <input id="search" type="search" placeholder="Search vessel, berth, cargo…" aria-label="Search vessels">
+        <input id="search" type="search" placeholder="Search vessel, status, berth, origin…" aria-label="Search vessels">
       </div>
       <div class="table-wrap">
         <table>
@@ -111,32 +110,33 @@
     </div>
   </section>
 
-  <section id="briefing" class="view">
+  <section id="briefing" class="view" role="tabpanel" aria-labelledby="tab-briefing">
     <div class="section-head">
       <div>
         <div class="eyebrow">PORT INTELLIGENCE</div>
         <h2>Daily briefing</h2>
       </div>
       <div class="actions">
-        <button id="copy-brief" class="button">Copy briefing</button>
-        <button id="print-brief" class="button secondary">Print</button>
+        <button id="copy-brief" type="button" class="button">Copy briefing</button>
+        <button id="print-brief" type="button" class="button secondary">Print</button>
       </div>
     </div>
     <div class="panel">
       <h2>Current activity</h2>
       <p id="brief-summary" class="brief-summary">Waiting for the latest public snapshot.</p>
       <div id="brief-observations" class="observations"></div>
+      <div id="copy-status" class="inline-status" role="status" aria-live="polite"></div>
     </div>
   </section>
 
-  <section id="risk" class="view">
+  <section id="risk" class="view" role="tabpanel" aria-labelledby="tab-risk">
     <div class="section-head">
       <div>
         <div class="eyebrow">LOCAL TO THIS BROWSER</div>
         <h2>Personal vessel risk register</h2>
         <p class="muted">Your ratings are stored in this browser only. They are not sent to GitHub or shared with other visitors.</p>
       </div>
-      <button id="export-risk" class="button">Export my ratings (CSV)</button>
+      <button id="export-risk" type="button" class="button">Export my ratings (CSV)</button>
     </div>
 
     <div class="notice">
@@ -146,10 +146,12 @@
       Browser data can be lost if site data is cleared and is not encrypted or synced.
     </div>
 
+    <div id="storage-warning" class="notice warning-hidden" role="alert"></div>
+
     <div class="risk-counts">
-      <article class="kpi"><span><i class="dot high"></i> High</span><strong id="risk-high">0</strong></article>
-      <article class="kpi"><span><i class="dot medium"></i> Medium</span><strong id="risk-medium">0</strong></article>
-      <article class="kpi"><span><i class="dot low"></i> Low</span><strong id="risk-low">0</strong></article>
+      <article class="kpi kpi-risk-high"><span><i class="dot high" aria-hidden="true"></i> High</span><strong id="risk-high">0</strong></article>
+      <article class="kpi kpi-risk-medium"><span><i class="dot medium" aria-hidden="true"></i> Medium</span><strong id="risk-medium">0</strong></article>
+      <article class="kpi kpi-risk-low"><span><i class="dot low" aria-hidden="true"></i> Low</span><strong id="risk-low">0</strong></article>
       <article class="kpi"><span>Not rated</span><strong id="risk-unrated">0</strong></article>
     </div>
 
