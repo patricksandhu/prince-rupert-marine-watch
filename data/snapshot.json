@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-29T23:30:37.487Z",
-  "updatedAtLocal": "Dec 29, 2026, 4:30:37 p.m.",
+  "updatedAt": "2026-12-30T00:17:33.467Z",
+  "updatedAtLocal": "Dec 29, 2026, 5:17:33 p.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
@@ -9,7 +9,7 @@
       "ok": true,
       "status": "ok",
       "count": 26,
-      "checkedAt": "2026-12-29T23:30:37.487Z",
+      "checkedAt": "2026-12-30T00:17:33.467Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,7 +17,7 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-29T23:30:37.487Z",
+      "checkedAt": "2026-12-30T00:17:33.467Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
@@ -179,7 +179,7 @@
       "berth": "Prince Rupert Grain",
       "cargo": "Wheat",
       "arrival": "12/19/2026 1942",
-      "departure": "12/29/2026 2000",
+      "departure": "01/01/2027 2000",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
@@ -385,7 +385,7 @@
       "category": "inbound",
       "berth": "Arrives to Triple Island Pilot Station",
       "cargo": "Petroleum Coke",
-      "arrival": "12/31/2026 1200",
+      "arrival": "12/31/2026 0600",
       "departure": "01/05/2027 1200",
       "liveAis": false,
       "mmsi": null,
@@ -402,30 +402,7 @@
       ]
     },
     {
-      "id": "AQUAMARINEPROGRESSII-16",
-      "name": "AQUAMARINE PROGRESS II",
-      "status": "Pending",
-      "category": "inbound",
-      "berth": "Arrives to Triple Island Pilot Station",
-      "cargo": "L.P. Gas",
-      "arrival": "12/30/2026 2000",
-      "departure": "01/06/2027 0000",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": null,
-      "lon": null,
-      "locationVerified": false,
-      "locationLabel": "Arrives to Triple Island Pilot Station",
-      "locationType": "not mapped",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
-      "id": "ANDREASJR-17",
+      "id": "ANDREASJR-16",
       "name": "ANDREAS JR",
       "status": "Pending",
       "category": "anchored",
@@ -448,7 +425,7 @@
       ]
     },
     {
-      "id": "BOGAINDAH-18",
+      "id": "BOGAINDAH-17",
       "name": "BOGA INDAH",
       "status": "Pending",
       "category": "inbound",
@@ -471,7 +448,7 @@
       ]
     },
     {
-      "id": "NAVIGATORCERES-19",
+      "id": "NAVIGATORCERES-18",
       "name": "NAVIGATOR CERES",
       "status": "Pending",
       "category": "inbound",
@@ -494,7 +471,7 @@
       ]
     },
     {
-      "id": "CARAVELLE-20",
+      "id": "CARAVELLE-19",
       "name": "CARAVELLE",
       "status": "Pending",
       "category": "inbound",
@@ -517,7 +494,7 @@
       ]
     },
     {
-      "id": "BERNINA-21",
+      "id": "BERNINA-20",
       "name": "BERNINA",
       "status": "Pending",
       "category": "inbound",
@@ -540,7 +517,7 @@
       ]
     },
     {
-      "id": "SAKIZAYAELEGANCE-22",
+      "id": "SAKIZAYAELEGANCE-21",
       "name": "SAKIZAYA ELEGANCE",
       "status": "Pending",
       "category": "inbound",
@@ -563,7 +540,7 @@
       ]
     },
     {
-      "id": "BELLESTELLA-23",
+      "id": "BELLESTELLA-22",
       "name": "BELLE STELLA",
       "status": "Pending",
       "category": "inbound",
@@ -586,7 +563,7 @@
       ]
     },
     {
-      "id": "MAERSKSTRALSUND-24",
+      "id": "MAERSKSTRALSUND-23",
       "name": "MAERSK STRALSUND",
       "status": "Pending",
       "category": "inbound",
@@ -609,7 +586,7 @@
       ]
     },
     {
-      "id": "GREENFIELD-25",
+      "id": "GREENFIELD-24",
       "name": "GREENFIELD",
       "status": "Pending",
       "category": "inbound",
@@ -627,6 +604,29 @@
       "locationVerified": true,
       "locationLabel": "Fairview South",
       "locationType": "published berth reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "AQUAMARINEPROGRESSII-25",
+      "name": "AQUAMARINE PROGRESS II",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Triple Island Pilot Station",
+      "cargo": "L.P. Gas",
+      "arrival": "01/01/2027 1800",
+      "departure": "01/06/2027 0000",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Arrives to Triple Island Pilot Station",
+      "locationType": "not mapped",
       "sources": [
         "PRPA"
       ]
