@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-30T14:23:22.860Z",
-  "updatedAtLocal": "Dec 30, 2026, 7:23:22 a.m.",
+  "updatedAt": "2026-12-30T15:18:09.667Z",
+  "updatedAtLocal": "Dec 30, 2026, 8:18:09 a.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
@@ -9,7 +9,7 @@
       "ok": true,
       "status": "ok",
       "count": 26,
-      "checkedAt": "2026-12-30T14:23:22.860Z",
+      "checkedAt": "2026-12-30T15:18:09.667Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,7 +17,7 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-30T14:23:22.860Z",
+      "checkedAt": "2026-12-30T15:18:09.667Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
@@ -34,7 +34,30 @@
   },
   "vessels": [
     {
-      "id": "NAVIGATORCETO-0",
+      "id": "ANDREASJR-0",
+      "name": "ANDREAS JR",
+      "status": "Arrived",
+      "category": "anchored",
+      "berth": "Inbound to Anchorage 06",
+      "cargo": "Canola",
+      "arrival": "12/30/2026 0731",
+      "departure": "01/04/2027 2000",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.281,
+      "lon": -130.394,
+      "locationVerified": true,
+      "locationLabel": "Anchorage 06",
+      "locationType": "published anchorage reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "NAVIGATORCETO-1",
       "name": "NAVIGATOR CETO",
       "status": "Arrived",
       "category": "in_dock",
@@ -57,7 +80,7 @@
       ]
     },
     {
-      "id": "ATLANTICRAVEN-1",
+      "id": "ATLANTICRAVEN-2",
       "name": "ATLANTIC RAVEN",
       "status": "Arrived",
       "category": "anchored",
@@ -80,7 +103,7 @@
       ]
     },
     {
-      "id": "MAERSKSTEPNICA-2",
+      "id": "MAERSKSTEPNICA-3",
       "name": "MAERSK STEPNICA",
       "status": "Arrived",
       "category": "in_dock",
@@ -103,7 +126,7 @@
       ]
     },
     {
-      "id": "KONAEXPLORER-3",
+      "id": "KONAEXPLORER-4",
       "name": "KONA EXPLORER",
       "status": "Arrived",
       "category": "in_dock",
@@ -126,7 +149,7 @@
       ]
     },
     {
-      "id": "STARGALAXY-4",
+      "id": "STARGALAXY-5",
       "name": "STAR GALAXY",
       "status": "Arrived",
       "category": "in_dock",
@@ -149,7 +172,7 @@
       ]
     },
     {
-      "id": "SEADUTY-5",
+      "id": "SEADUTY-6",
       "name": "SEADUTY",
       "status": "Arrived",
       "category": "in_dock",
@@ -172,7 +195,7 @@
       ]
     },
     {
-      "id": "CORONAROYAL-6",
+      "id": "CORONAROYAL-7",
       "name": "CORONA ROYAL",
       "status": "Arrived",
       "category": "anchored",
@@ -195,7 +218,7 @@
       ]
     },
     {
-      "id": "BBCONYX-7",
+      "id": "BBCONYX-8",
       "name": "BBC ONYX",
       "status": "Departed",
       "category": "departed",
@@ -218,7 +241,7 @@
       ]
     },
     {
-      "id": "KOULITSA2-8",
+      "id": "KOULITSA2-9",
       "name": "KOULITSA 2",
       "status": "Departed",
       "category": "departed",
@@ -241,7 +264,7 @@
       ]
     },
     {
-      "id": "COSCOEUROPE-9",
+      "id": "COSCOEUROPE-10",
       "name": "COSCO EUROPE",
       "status": "Departed",
       "category": "departed",
@@ -264,7 +287,7 @@
       ]
     },
     {
-      "id": "ORIENTPRIDE-10",
+      "id": "ORIENTPRIDE-11",
       "name": "ORIENT PRIDE",
       "status": "Departed",
       "category": "departed",
@@ -287,7 +310,7 @@
       ]
     },
     {
-      "id": "GASWISDOM-11",
+      "id": "GASWISDOM-12",
       "name": "GAS WISDOM",
       "status": "Departed",
       "category": "departed",
@@ -310,7 +333,7 @@
       ]
     },
     {
-      "id": "THEHARMONY-12",
+      "id": "THEHARMONY-13",
       "name": "THE HARMONY",
       "status": "Departed",
       "category": "departed",
@@ -333,7 +356,7 @@
       ]
     },
     {
-      "id": "PAVOBRAVE-13",
+      "id": "PAVOBRAVE-14",
       "name": "PAVO BRAVE",
       "status": "Pending",
       "category": "anchored",
@@ -356,7 +379,7 @@
       ]
     },
     {
-      "id": "ANDONIS-14",
+      "id": "ANDONIS-15",
       "name": "ANDONIS",
       "status": "Pending",
       "category": "anchored",
@@ -379,7 +402,7 @@
       ]
     },
     {
-      "id": "LEGATOII-15",
+      "id": "LEGATOII-16",
       "name": "LEGATO II",
       "status": "Pending",
       "category": "anchored",
@@ -397,29 +420,6 @@
       "locationVerified": false,
       "locationLabel": "Arrives to Anchorage 15",
       "locationType": "not mapped",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
-      "id": "ANDREASJR-16",
-      "name": "ANDREAS JR",
-      "status": "Pending",
-      "category": "anchored",
-      "berth": "Arrives to Anchorage 06",
-      "cargo": "Canola",
-      "arrival": "12/30/2026 0800",
-      "departure": "01/04/2027 2000",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": 54.281,
-      "lon": -130.394,
-      "locationVerified": true,
-      "locationLabel": "Anchorage 06",
-      "locationType": "published anchorage reference",
       "sources": [
         "PRPA"
       ]
