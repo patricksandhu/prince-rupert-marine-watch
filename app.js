@@ -87,10 +87,24 @@
       .replace(/[_-]+/g, " ")
       .trim();
 
+    const loc = String(
+      first(v.berth, v.location, v.anchorage, v.port_location, "")
+    )
+      .toLowerCase()
+      .trim();
+
     if (/\b(departed|sailed|outbound|left port)\b/.test(raw)) return "departed";
-    if (/\b(anchored|anchorage|at anchor|anchor)\b/.test(raw)) return "anchored";
     if (/\b(inbound|approach|approaching|expected|en route|incoming|arriving)\b/.test(raw)) return "inbound";
-    if (/\b(in port|berthed|berth|docked|dock|alongside|in dock|moored)\b/.test(raw)) return "in port";
+    if (/\b(anchored|anchorage|at anchor|anchor)\b/.test(raw)) return "anchored";
+    if (/\b(in port|berthed|berth|docked|dock|alongside|in dock|moored)\b/.test(raw)) {
+      return /\b(anchor|anchorage)\b/.test(loc) ? "anchored" : "in port";
+    }
+
+    // Port schedules often mark vessels currently in harbour/anchorage as "arrived"
+    if (/\b(arrived|arrival)\b/.test(raw)) {
+      return /\b(anchor|anchorage)\b/.test(loc) ? "anchored" : "in port";
+    }
+
     return raw || "unknown";
   }
 
@@ -296,122 +310,3 @@
     );
     $("brief-summary").textContent = `The current snapshot lists ${vessels.length} unique vessels: ${c["in port"]} in port, ${c.inbound} inbound, ${c.anchored} anchored, and ${c.departed} departed.`;
     $("brief-observations").textContent = updated
-      ? `Snapshot timestamp: ${updated}`
-      : "Snapshot timestamp was not supplied in the data.";
-  }
-
-  function setHealth(text, stateClass = "") {
-    const el = $("health");
-    el.textContent = text;
-    el.className = "health" + (stateClass ? " " + stateClass : "");
-  }
-
-  function renderHealth() {
-    const updated = first(
-      snapshot?.generated_at,
-      snapshot?.updated_at,
-      snapshot?.timestamp,
-      snapshot?.last_updated
-    );
-    setHealth("Snapshot loaded", "is-ok");
-    $("updated").textContent = updated
-      ? `Source timestamp: ${updated}`
-      : `Last checked: ${new Date().toLocaleString()}`;
-    $("source-health").textContent = `Loaded ${vessels.length} unique vessel records from ${DATA_URL}. Browser checked at ${new Date().toLocaleString()}.`;
-  }
-
-  function render() {
-    renderKpis();
-    renderSchedule();
-    renderRisk();
-    renderBriefing();
-    renderHealth();
-  }
-
-  async function load() {
-    setHealth("Refreshing…", "is-loading");
-    try {
-      const response = await fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" });
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      snapshot = await response.json();
-      vessels = extractVessels(snapshot);
-      render();
-    } catch (e) {
-      setHealth("Data unavailable", "is-error");
-      $("source-health").textContent = `Could not load ${DATA_URL}: ${e.message}. Check that data/snapshot.json exists and is valid JSON.`;
-      if (!vessels.length) {
-        $("vessel-rows").innerHTML = '<tr><td colspan="6" class="empty">Unable to load snapshot.json.</td></tr>';
-      }
-    }
-  }
-
-  function csvCell(v) {
-    let s = String(v ?? "");
-    // Prevent spreadsheet formula injection
-    if (/^[=+\-@]/.test(s)) {
-      s = "'" + s;
-    }
-    return '"' + s.replace(/"/g, '""') + '"';
-  }
-
-  function downloadCsv(name, rows) {
-    const csv = rows.map(r => r.map(csvCell).join(",")).join("\r\n");
-    const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = name;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function exportRisk() {
-    const rows = [["Vessel", "IMO", "MMSI", "Status", "Personal rating", "Personal note"]];
-    vessels.forEach(v => {
-      const r = riskStore[v.__key] || {};
-      rows.push([
-        getName(v),
-        first(v.imo, v.IMO, v.imo_number, ""),
-        first(v.mmsi, v.MMSI, ""),
-        getStatus(v),
-        r.rating || "Not rated",
-        r.note || ""
-      ]);
-    });
-    downloadCsv("prince-rupert-personal-risk-register.csv", rows);
-  }
-
-  function switchTab(name) {
-    document.querySelectorAll(".tab").forEach(b => {
-      const active = b.dataset.tab === name;
-      b.classList.toggle("active", active);
-      b.setAttribute("aria-selected", String(active));
-    });
-    document.querySelectorAll(".view").forEach(v => {
-      v.classList.toggle("active", v.id === name);
-    });
-  }
-
-  document.querySelectorAll(".tab").forEach(b =>
-    b.addEventListener("click", () => switchTab(b.dataset.tab))
-  );
-  $("reload").addEventListener("click", load);
-  $("search").addEventListener("input", renderSchedule);
-  $("risk-search").addEventListener("input", () => renderRisk(true));
-  $("export-risk").addEventListener("click", exportRisk);
-  $("copy-brief").addEventListener("click", () => {
-    const status = $("copy-status");
-    if (!navigator.clipboard?.writeText) {
-      status.textContent = "Copy was not available in this browser.";
-      return;
-    }
-    navigator.clipboard.writeText($("brief-summary").textContent).then(
-      () => { status.textContent = "Briefing copied to clipboard."; },
-      () => { status.textContent = "Copy was blocked by the browser."; }
-    );
-  });
-  $("print-brief").addEventListener("click", () => window.print());
-
-  load();
-  setInterval(load, REFRESH_MS);
-})();
