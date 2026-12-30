@@ -6,7 +6,6 @@ const AIS_URL = 'https://transportial.com/en-us/tools/freight-map/port/prince-ru
 
 const TIMEZONE = 'America/Vancouver';
 
-// Published terminal reference coordinates
 const TERMINALS = {
   'Fairview North': [54.2902, -130.3545],
   'Fairview South': [54.2836, -130.3528],
@@ -18,7 +17,6 @@ const TERMINALS = {
   'Northland Cruise Terminal': [54.3118, -130.3325]
 };
 
-// Anchorage reference coordinates
 const ANCHOR = {
   '01': [54.303, -130.362],
   '02': [54.306, -130.370],
@@ -38,6 +36,7 @@ const ANCHOR = {
   '28': [54.185, -130.532]
 };
 
+// Clean HTML and normalize text
 const clean = value =>
   String(value ?? '')
     .replace(/<[^>]*>/g, ' ')
@@ -98,6 +97,8 @@ async function fetchText(url) {
 
     } catch (error) {
       lastError = error;
+      console.error(`Fetch attempt ${attempt} failed:`, error.message);
+
       if (attempt < 2) {
         await new Promise(resolve => setTimeout(resolve, 2000));
       }
@@ -136,7 +137,6 @@ function parsePrpa(html) {
 
     if (cells.length < 6 || !cells[1]) continue;
 
-    // Ignore header rows
     if (/vessel\s*name/i.test(cells[1])) continue;
 
     vessels.push({
@@ -153,7 +153,7 @@ function parsePrpa(html) {
   return vessels;
 }
 
-// Extract embedded AIS vessel JSON
+// Extract embedded AIS JSON
 function extractJsonObject(html, marker) {
   const markerIndex = html.indexOf(marker);
 
@@ -202,7 +202,7 @@ function extractJsonObject(html, marker) {
     }
   }
 
-  throw new Error('AIS embedded JSON is incomplete');
+  throw new Error('AIS JSON is incomplete');
 }
 
 function parseAis(html) {
@@ -221,12 +221,12 @@ function parseAis(html) {
   return list;
 }
 
-// Classify vessel activity
+// Corrected vessel classification
 function classify(vessel) {
-  const status = String(vessel.status || '').toLowerCase();
-  const berth = String(vessel.berth || '').toLowerCase();
+  const status = String(vessel.status || '').toLowerCase().trim();
+  const berth = String(vessel.berth || '').toLowerCase().trim();
 
-  // Explicit departure takes priority
+  // 1. Explicit departure
   if (
     /\b(departed|departure|sailed|cleared|left port)\b/.test(status) ||
     /\b(departed|sailed|left port)\b/.test(berth)
@@ -234,7 +234,17 @@ function classify(vessel) {
     return 'departed';
   }
 
-  // Anchorage
+  // 2. Inbound BEFORE anchorage
+  if (
+    /\b(pending|expected|inbound|arriving|approaching)\b/.test(status) ||
+    /\barrives to\b/.test(berth) ||
+    /\binbound to\b/.test(berth) ||
+    berth.includes('pilot station')
+  ) {
+    return 'inbound';
+  }
+
+  // 3. Anchored
   if (
     berth.includes('anchorage') ||
     /\b(anchor|anchored)\b/.test(status)
@@ -242,23 +252,7 @@ function classify(vessel) {
     return 'anchored';
   }
 
-  // Inbound
-  if (
-    /\b(pending|expected|inbound|arriving)\b/.test(status) ||
-    berth.includes('arrives to') ||
-    berth.includes('pilot station')
-  ) {
-    return 'inbound';
-  }
-
-  // Alongside at terminal
-  if (
-    /\b(arrived|berthed|alongside)\b/.test(status) &&
-    berth
-  ) {
-    return 'in_dock';
-  }
-
+  // 4. Confirmed terminal berth
   for (const name of Object.keys(TERMINALS)) {
     if (berth.includes(name.toLowerCase())) {
       return 'in_dock';
@@ -357,11 +351,19 @@ try {
   console.error('AIS ERROR:', aisError);
 }
 
-// Match vessels using normalized names
+// Do not publish a misleading empty snapshot if both sources fail
+if (prpaError && aisError) {
+  throw new Error(
+    `Both data feeds failed. PRPA: ${prpaError}. AIS: ${aisError}`
+  );
+}
+
+// Index AIS observations by normalized vessel name
 const aisByName = new Map();
 
 for (const vessel of ais) {
   const key = norm(vessel.name);
+
   if (key && !aisByName.has(key)) {
     aisByName.set(key, vessel);
   }
@@ -369,9 +371,16 @@ for (const vessel of ais) {
 
 const matched = new Set();
 const vessels = [];
+const vesselIds = new Set();
 
+// Process PRPA vessels
 for (const [index, vessel] of prpa.entries()) {
   const key = norm(vessel.name);
+
+  if (!key || vesselIds.has(key)) continue;
+
+  vesselIds.add(key);
+
   const live = aisByName.get(key) || null;
 
   if (live) matched.add(key);
@@ -379,7 +388,7 @@ for (const [index, vessel] of prpa.entries()) {
   const location = locationFromBerth(vessel.berth);
 
   vessels.push({
-    id: `${key || 'VESSEL'}-${index}`,
+    id: key || `VESSEL-${index}`,
     name: vessel.name,
     status: vessel.status,
     category: classify(vessel),
@@ -402,22 +411,37 @@ for (const [index, vessel] of prpa.entries()) {
   });
 }
 
-// Add AIS-only observations
+// Add unique AIS-only observations
+const aisSeen = new Set();
+
 for (const vessel of ais) {
   const key = norm(vessel.name);
+  const mmsi = String(vessel.mmsi || '').trim();
 
-  if (!key || matched.has(key)) continue;
+  if (!key && !mmsi) continue;
+
+  const identity = mmsi
+    ? `MMSI-${mmsi}`
+    : `NAME-${key}`;
+
+  if (aisSeen.has(identity)) continue;
+  aisSeen.add(identity);
+
+  if (key && matched.has(key)) continue;
 
   const position = aisPosition(vessel);
 
+  // AIS-only observations are not confirmed port arrivals.
+  // Do not automatically count stationary vessels as in-port
+  // or moving vessels as inbound.
   vessels.push({
-    id: `AIS-${vessel.mmsi || key}`,
+    id: `AIS-${mmsi || key}`,
     name: vessel.name || 'AIS vessel',
     status: vessel.stationary
       ? 'Stationary (AIS)'
       : 'Underway (AIS)',
 
-    category: vessel.stationary ? 'in_dock' : 'inbound',
+    category: 'unknown',
     berth: 'AIS-only observation',
     cargo: vessel.category || 'Unspecified',
 
@@ -446,7 +470,7 @@ for (const vessel of ais) {
   });
 }
 
-// Counts
+// Count vessels by mutually exclusive category
 const counts = {
   total: vessels.length,
 
@@ -471,7 +495,7 @@ const counts = {
   ).length,
 
   liveAisMatched: vessels.filter(
-    v => v.liveAis
+    v => v.liveAis && v.sources.includes('PRPA')
   ).length,
 
   aisOnly: vessels.filter(
@@ -479,6 +503,18 @@ const counts = {
          v.sources[0] === 'Transportial'
   ).length
 };
+
+// Verify category totals
+const classifiedTotal =
+  counts.in_dock +
+  counts.anchored +
+  counts.inbound +
+  counts.departed +
+  counts.unknown;
+
+if (classifiedTotal !== counts.total) {
+  throw new Error('Vessel counting validation failed');
+}
 
 // Feed health
 function feedStatus(error, count) {
@@ -533,10 +569,15 @@ const snapshot = {
   notes: [
     'A failed feed must never be interpreted as zero vessel activity.',
     'An empty feed means extraction succeeded but returned no vessels.',
+    'Inbound classification takes priority over anchorage berth descriptions.',
+    'AIS-only observations are not confirmed PRPA arrivals or departures.',
+    'AIS-only observations remain unknown until independently classified.',
+    'Each vessel is assigned one classification only.',
+    'Vessels are matched between sources using normalized names.',
     'Map coordinates are shown only for named PRPA berth or anchorage references or actual AIS coordinates.',
     'Published berth and anchorage coordinates are reference locations, not independently verified GPS positions.',
-    'AIS-only observations are not confirmed PRPA arrivals or departures.',
-    'Unknown classifications must not be silently counted as inbound.'
+    'Unknown classifications must not be silently counted as inbound.',
+    'A successful snapshot records the actual collection timestamp.'
   ]
 };
 
@@ -574,5 +615,3 @@ if (aisError) console.error('\nAIS ERROR:', aisError);
 
 console.log('\nSnapshot saved: data/snapshot.json');
 console.log('======================================\n');
-
-// Keep deployment successful even if upstream feeds fail.
