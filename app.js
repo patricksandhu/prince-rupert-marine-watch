@@ -7,6 +7,8 @@
 
   let vessels = [];
   let snapshot = null;
+  let lastError = null;
+  let lastUpdatedLocal = null;
   let riskStore = readRiskStore();
   let pendingRenderWhileEditing = false;
 
@@ -21,8 +23,24 @@
       "'": "&#39;"
     }[c]));
 
+  const csvCell = v => {
+    const s = String(v ?? "");
+    const safe = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+    return `"${safe.replace(/"/g, '""')}"`;
+  };
+
   const first = (...values) =>
     values.find(v => v !== undefined && v !== null && String(v).trim() !== "");
+
+  function setText(elOrId, text) {
+    const el = typeof elOrId === "string" ? $(elOrId) : elOrId;
+    if (el) el.textContent = String(text ?? "");
+  }
+
+  function setHtml(elOrId, html) {
+    const el = typeof elOrId === "string" ? $(elOrId) : elOrId;
+    if (el) el.innerHTML = String(html ?? "");
+  }
 
   function showStorageWarning(message) {
     const el = $("storage-warning");
@@ -100,7 +118,6 @@
       return /\b(anchor|anchorage)\b/.test(loc) ? "anchored" : "in port";
     }
 
-    // Port schedules often mark vessels currently in harbour/anchorage as "arrived"
     if (/\b(arrived|arrival)\b/.test(raw)) {
       return /\b(anchor|anchorage)\b/.test(loc) ? "anchored" : "in port";
     }
@@ -180,16 +197,21 @@
 
   function renderKpis() {
     const c = counts();
-    $("count-port").textContent = c["in port"];
-    $("count-inbound").textContent = c.inbound;
-    $("count-anchored").textContent = c.anchored;
-    $("count-departed").textContent = c.departed;
-    $("count-total").textContent = vessels.length;
+    setText("count-port", c["in port"]);
+    setText("count-inbound", c.inbound);
+    setText("count-anchored", c.anchored);
+    setText("count-departed", c.departed);
+    setText("count-total", vessels.length);
   }
 
   function vesselRows(list) {
     if (!list.length) {
-      return '<tr><td colspan="6" class="empty">No vessels match this search.</td></tr>';
+      const msg = lastError
+        ? `Unable to load vessel data (${lastError}).`
+        : vessels.length
+          ? "No vessels match this search."
+          : "No vessels found in current snapshot.";
+      return `<tr><td colspan="6" class="empty">${esc(msg)}</td></tr>`;
     }
     return list
       .map(v => {
@@ -207,8 +229,8 @@
   }
 
   function renderSchedule() {
-    const q = $("search").value.trim().toLowerCase();
-    $("vessel-rows").innerHTML = vesselRows(vessels.filter(v => matchesQuery(v, q)));
+    const q = ($("search")?.value || "").trim().toLowerCase();
+    setHtml("vessel-rows", vesselRows(vessels.filter(v => matchesQuery(v, q))));
   }
 
   function renderRiskCountsOnly() {
@@ -218,18 +240,22 @@
       if (r in c) c[r]++;
       else c.unrated++;
     }
-    $("risk-high").textContent = c.high;
-    $("risk-medium").textContent = c.medium;
-    $("risk-low").textContent = c.low;
-    $("risk-unrated").textContent = c.unrated;
+    setText("risk-high", c.high);
+    setText("risk-medium", c.medium);
+    setText("risk-low", c.low);
+    setText("risk-unrated", c.unrated);
   }
 
   function isEditingRiskTable() {
+    const rowsEl = $("risk-rows");
     const active = document.activeElement;
-    return Boolean(active && $("risk-rows").contains(active));
+    return Boolean(rowsEl && active && rowsEl.contains(active));
   }
 
   function renderRisk(force = false) {
+    const rowsEl = $("risk-rows");
+    if (!rowsEl) return;
+
     if (!force && isEditingRiskTable()) {
       pendingRenderWhileEditing = true;
       renderRiskCountsOnly();
@@ -237,67 +263,72 @@
     }
     pendingRenderWhileEditing = false;
 
-    const q = $("risk-search").value.trim().toLowerCase();
+    const q = ($("risk-search")?.value || "").trim().toLowerCase();
     const visible = vessels.filter(v => matchesQuery(v, q));
     renderRiskCountsOnly();
 
-    $("risk-rows").innerHTML = visible.length
-      ? visible
-          .map(v => {
-            const key = v.__key;
-            const saved = riskStore[key] || {};
-            const id = esc(key);
-            const ident = first(v.imo, v.IMO, v.imo_number, v.mmsi, v.MMSI, "—");
-            const status = getStatus(v);
-            const ratingState = saved.rating || "";
-            return `<tr>
-              <td><strong>${esc(getName(v))}</strong></td>
-              <td>${esc(ident)}</td>
-              <td><span class="status ${esc(statusClass(status))}">${esc(status)}</span></td>
-              <td>
-                <select class="rating" data-risk="${id}" data-state="${esc(ratingState)}" aria-label="Personal rating for ${esc(getName(v))}">
-                  <option value="">Not rated</option>
-                  <option value="high" ${ratingState === "high" ? "selected" : ""}>🔴 High</option>
-                  <option value="medium" ${ratingState === "medium" ? "selected" : ""}>🟡 Medium</option>
-                  <option value="low" ${ratingState === "low" ? "selected" : ""}>🟢 Low</option>
-                </select>
-              </td>
-              <td>
-                <input class="note-input" data-note="${id}" maxlength="300" placeholder="Personal note…" value="${esc(saved.note || "")}">
-              </td>
-            </tr>`;
-          })
-          .join("")
-      : '<tr><td colspan="5" class="empty">No vessels match this search.</td></tr>';
+    if (!visible.length) {
+      const msg = lastError
+        ? `Unable to load vessels (${lastError}).`
+        : "No vessels match this search.";
+      setHtml(rowsEl, `<tr><td colspan="5" class="empty">${esc(msg)}</td></tr>`);
+      return;
+    }
 
-    $("risk-rows")
-      .querySelectorAll("[data-risk]")
-      .forEach(el => {
-        el.addEventListener("change", () => {
-          const k = el.dataset.risk;
-          riskStore[k] = riskStore[k] || {};
-          riskStore[k].rating = el.value;
-          el.dataset.state = el.value;
-          saveRiskStore();
-          renderRiskCountsOnly();
-        });
-      });
+    setHtml(
+      rowsEl,
+      visible
+        .map(v => {
+          const key = v.__key;
+          const saved = riskStore[key] || {};
+          const id = esc(key);
+          const ident = first(v.imo, v.IMO, v.imo_number, v.mmsi, v.MMSI, "—");
+          const status = getStatus(v);
+          const ratingState = saved.rating || "";
+          return `<tr>
+            <td><strong>${esc(getName(v))}</strong></td>
+            <td>${esc(ident)}</td>
+            <td><span class="status ${esc(statusClass(status))}">${esc(status)}</span></td>
+            <td>
+              <select class="rating" data-risk="${id}" data-state="${esc(ratingState)}" aria-label="Personal rating for ${esc(getName(v))}">
+                <option value="">Not rated</option>
+                <option value="high" ${ratingState === "high" ? "selected" : ""}>🔴 High</option>
+                <option value="medium" ${ratingState === "medium" ? "selected" : ""}>🟡 Medium</option>
+                <option value="low" ${ratingState === "low" ? "selected" : ""}>🟢 Low</option>
+              </select>
+            </td>
+            <td>
+              <input class="note-input" data-note="${id}" maxlength="300" placeholder="Personal note…" value="${esc(saved.note || "")}">
+            </td>
+          </tr>`;
+        })
+        .join("")
+    );
 
-    $("risk-rows")
-      .querySelectorAll("[data-note]")
-      .forEach(el => {
-        el.addEventListener("input", () => {
-          const k = el.dataset.note;
-          riskStore[k] = riskStore[k] || {};
-          riskStore[k].note = el.value;
-          saveRiskStore();
-        });
-        el.addEventListener("blur", () => {
-          if (pendingRenderWhileEditing && !isEditingRiskTable()) {
-            renderRisk(true);
-          }
-        });
+    rowsEl.querySelectorAll("[data-risk]").forEach(el => {
+      el.addEventListener("change", () => {
+        const k = el.dataset.risk;
+        riskStore[k] = riskStore[k] || {};
+        riskStore[k].rating = el.value;
+        el.dataset.state = el.value;
+        saveRiskStore();
+        renderRiskCountsOnly();
       });
+    });
+
+    rowsEl.querySelectorAll("[data-note]").forEach(el => {
+      el.addEventListener("input", () => {
+        const k = el.dataset.note;
+        riskStore[k] = riskStore[k] || {};
+        riskStore[k].note = el.value;
+        saveRiskStore();
+      });
+      el.addEventListener("blur", () => {
+        if (pendingRenderWhileEditing && !isEditingRiskTable()) {
+          renderRisk(true);
+        }
+      });
+    });
   }
 
   function renderBriefing() {
@@ -308,10 +339,37 @@
       snapshot?.timestamp,
       snapshot?.last_updated
     );
-    $("brief-summary").textContent = `The current snapshot lists ${vessels.length} unique vessels: ${c["in port"]} in port, ${c.inbound} inbound, ${c.anchored} anchored, and ${c.departed} departed.`;
-    $("brief-observations").textContent = updated
-      ? `Last snapshot update: ${updated}.`
-      : "No timestamp was provided with this snapshot.";
+
+    const summaryText = lastError
+      ? `Snapshot fetch failed (${lastError}). Showing ${vessels.length} cached vessel(s) if any.`
+      : `The current snapshot lists ${vessels.length} unique vessels: ${c["in port"]} in port, ${c.inbound} inbound, ${c.anchored} anchored, and ${c.departed} departed.`;
+
+    const obsText = lastError
+      ? `Check that ${DATA_URL} exists, is valid JSON, and is reachable over HTTP/HTTPS.`
+      : updated
+        ? `Snapshot timestamp: ${updated} (checked ${lastUpdatedLocal || "just now"}).`
+        : `No timestamp field in snapshot (checked ${lastUpdatedLocal || "just now"}).`;
+
+    setText("brief-summary", summaryText);
+    setText("brief-observations", obsText);
+
+    const statusBadge =
+      $("connection-status") ||
+      $("status-badge") ||
+      document.querySelector("[data-status]");
+    if (statusBadge) {
+      statusBadge.textContent = lastError ? "Snapshot error" : "Snapshot loaded";
+    }
+
+    const sourceHealth =
+      $("source-health") ||
+      $("health-status") ||
+      document.querySelector("[data-source-health]");
+    if (sourceHealth) {
+      sourceHealth.textContent = lastError
+        ? `Error loading ${DATA_URL}: ${lastError}`
+        : `OK · ${vessels.length} vessels · ${updated || lastUpdatedLocal || "active"}`;
+    }
   }
 
   function renderAll() {
@@ -328,24 +386,94 @@
       const data = await res.json();
       snapshot = data;
       vessels = extractVessels(data);
+      lastError = null;
+      lastUpdatedLocal = new Date().toLocaleTimeString();
       renderAll();
     } catch (err) {
-      const el = $("brief-observations");
-      if (el) {
-        el.textContent = `Could not refresh snapshot (${err.message}).`;
-      }
+      lastError = err?.message || String(err);
+      lastUpdatedLocal = new Date().toLocaleTimeString();
+      renderAll();
     }
   }
 
+  function exportRatingsCsv() {
+    const rows = [
+      ["Vessel", "IMO / MMSI", "Status", "Personal Rating", "Personal Note"].map(csvCell).join(",")
+    ];
+    for (const v of vessels) {
+      const saved = riskStore[v.__key] || {};
+      const ident = first(v.imo, v.IMO, v.imo_number, v.mmsi, v.MMSI, "");
+      rows.push(
+        [getName(v), ident, getStatus(v), saved.rating || "", saved.note || ""]
+          .map(csvCell)
+          .join(",")
+      );
+    }
+    const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "prince-rupert-vessel-ratings.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function copyBriefing() {
+    const summary = $("brief-summary")?.textContent || "";
+    const obs = $("brief-observations")?.textContent || "";
+    const text = [summary, obs].filter(Boolean).join("\n");
+    if (!text) return;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+  }
+
+  function wireTabs() {
+    const tabButtons = [...document.querySelectorAll("[role='tab'], [data-tab]")];
+    if (!tabButtons.length) return;
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.tab || btn.getAttribute("aria-controls");
+        tabButtons.forEach(b => {
+          const active = b === btn;
+          b.setAttribute("aria-selected", String(active));
+          b.classList.toggle("active", active);
+        });
+        if (!targetId) return;
+        document.querySelectorAll("[role='tabpanel'], [data-panel]").forEach(panel => {
+          const match = panel.id === targetId || panel.dataset.panel === targetId;
+          panel.hidden = !match;
+          panel.classList.toggle("active", match);
+        });
+      });
+    });
+  }
+
   function init() {
-    const searchEl = $("search");
-    if (searchEl) {
-      searchEl.addEventListener("input", renderSchedule);
-    }
+    $("search")?.addEventListener("input", renderSchedule);
+    $("risk-search")?.addEventListener("input", () => renderRisk(true));
+    $("refresh-btn")?.addEventListener("click", loadSnapshot);
 
-    const riskSearchEl = $("risk-search");
-    if (riskSearchEl) {
-      riskSearchEl.addEventListener("input", () => renderRisk(true));
-    }
+    const exportBtn = $("export-csv") || $("export-ratings") || [...document.querySelectorAll("button")].find(b => /export/i.test(b.textContent));
+    exportBtn?.addEventListener("click", exportRatingsCsv);
 
-    const
+    const copyBtn = $("copy-briefing") || [...document.querySelectorAll("button")].find(b => /copy briefing/i.test(b.textContent));
+    copyBtn?.addEventListener("click", copyBriefing);
+
+    const printBtn = $("print-btn") || [...document.querySelectorAll("button")].find(b => /^print$/i.test(b.textContent.trim()));
+    printBtn?.addEventListener("click", () => window.print());
+
+    wireTabs();
+    loadSnapshot();
+    setInterval(loadSnapshot, REFRESH_MS);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
