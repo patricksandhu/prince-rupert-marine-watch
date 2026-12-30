@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-30T17:15:45.849Z",
-  "updatedAtLocal": "Dec 30, 2026, 10:15:45 a.m.",
+  "updatedAt": "2026-12-30T17:50:07.148Z",
+  "updatedAtLocal": "Dec 30, 2026, 10:50:07 a.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
@@ -9,7 +9,7 @@
       "ok": true,
       "status": "ok",
       "count": 26,
-      "checkedAt": "2026-12-30T17:15:45.849Z",
+      "checkedAt": "2026-12-30T17:50:07.148Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,7 +17,7 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-30T17:15:45.849Z",
+      "checkedAt": "2026-12-30T17:50:07.148Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
@@ -25,8 +25,8 @@
   "counts": {
     "total": 26,
     "in_dock": 5,
-    "anchored": 7,
-    "inbound": 8,
+    "anchored": 2,
+    "inbound": 13,
     "departed": 6,
     "unknown": 0,
     "liveAisMatched": 0,
@@ -34,10 +34,10 @@
   },
   "vessels": [
     {
-      "id": "ANDREASJR-0",
+      "id": "ANDREASJR",
       "name": "ANDREAS JR",
       "status": "Arrived",
-      "category": "anchored",
+      "category": "inbound",
       "berth": "Inbound to Anchorage 06",
       "cargo": "Canola",
       "arrival": "12/30/2026 0731",
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "id": "NAVIGATORCETO-1",
+      "id": "NAVIGATORCETO",
       "name": "NAVIGATOR CETO",
       "status": "Arrived",
       "category": "in_dock",
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "id": "ATLANTICRAVEN-2",
+      "id": "ATLANTICRAVEN",
       "name": "ATLANTIC RAVEN",
       "status": "Arrived",
       "category": "anchored",
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "id": "MAERSKSTEPNICA-3",
+      "id": "MAERSKSTEPNICA",
       "name": "MAERSK STEPNICA",
       "status": "Arrived",
       "category": "in_dock",
@@ -126,7 +126,7 @@
       ]
     },
     {
-      "id": "KONAEXPLORER-4",
+      "id": "KONAEXPLORER",
       "name": "KONA EXPLORER",
       "status": "Arrived",
       "category": "in_dock",
@@ -149,7 +149,7 @@
       ]
     },
     {
-      "id": "STARGALAXY-5",
+      "id": "STARGALAXY",
       "name": "STAR GALAXY",
       "status": "Arrived",
       "category": "in_dock",
@@ -172,7 +172,7 @@
       ]
     },
     {
-      "id": "SEADUTY-6",
+      "id": "SEADUTY",
       "name": "SEADUTY",
       "status": "Arrived",
       "category": "in_dock",
@@ -195,7 +195,7 @@
       ]
     },
     {
-      "id": "CORONAROYAL-7",
+      "id": "CORONAROYAL",
       "name": "CORONA ROYAL",
       "status": "Arrived",
       "category": "anchored",
@@ -218,7 +218,7 @@
       ]
     },
     {
-      "id": "BBCONYX-8",
+      "id": "BBCONYX",
       "name": "BBC ONYX",
       "status": "Departed",
       "category": "departed",
@@ -241,7 +241,7 @@
       ]
     },
     {
-      "id": "KOULITSA2-9",
+      "id": "KOULITSA2",
       "name": "KOULITSA 2",
       "status": "Departed",
       "category": "departed",
@@ -264,7 +264,7 @@
       ]
     },
     {
-      "id": "COSCOEUROPE-10",
+      "id": "COSCOEUROPE",
       "name": "COSCO EUROPE",
       "status": "Departed",
       "category": "departed",
@@ -287,7 +287,7 @@
       ]
     },
     {
-      "id": "ORIENTPRIDE-11",
+      "id": "ORIENTPRIDE",
       "name": "ORIENT PRIDE",
       "status": "Departed",
       "category": "departed",
@@ -310,7 +310,7 @@
       ]
     },
     {
-      "id": "GASWISDOM-12",
+      "id": "GASWISDOM",
       "name": "GAS WISDOM",
       "status": "Departed",
       "category": "departed",
@@ -333,7 +333,7 @@
       ]
     },
     {
-      "id": "THEHARMONY-13",
+      "id": "THEHARMONY",
       "name": "THE HARMONY",
       "status": "Departed",
       "category": "departed",
@@ -356,33 +356,10 @@
       ]
     },
     {
-      "id": "PAVOBRAVE-14",
-      "name": "PAVO BRAVE",
-      "status": "Pending",
-      "category": "anchored",
-      "berth": "Arrives to Anchorage 03",
-      "cargo": "Wheat",
-      "arrival": "12/31/2026 1500",
-      "departure": "01/10/2027 1600",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": 54.299,
-      "lon": -130.376,
-      "locationVerified": true,
-      "locationLabel": "Anchorage 03",
-      "locationType": "published anchorage reference",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
-      "id": "ANDONIS-15",
+      "id": "ANDONIS",
       "name": "ANDONIS",
       "status": "Pending",
-      "category": "anchored",
+      "category": "inbound",
       "berth": "Arrives to Anchorage 17",
       "cargo": "Metalurgical Coal",
       "arrival": "12/31/2026 1500",
@@ -402,13 +379,13 @@
       ]
     },
     {
-      "id": "LEGATOII-16",
+      "id": "LEGATOII",
       "name": "LEGATO II",
       "status": "Pending",
-      "category": "anchored",
+      "category": "inbound",
       "berth": "Arrives to Anchorage 04",
       "cargo": "Petroleum Coke",
-      "arrival": "12/31/2026 0600",
+      "arrival": "12/31/2026 1300",
       "departure": "01/05/2027 1200",
       "liveAis": false,
       "mmsi": null,
@@ -425,7 +402,7 @@
       ]
     },
     {
-      "id": "BOGAINDAH-17",
+      "id": "BOGAINDAH",
       "name": "BOGA INDAH",
       "status": "Pending",
       "category": "inbound",
@@ -448,7 +425,7 @@
       ]
     },
     {
-      "id": "NAVIGATORCERES-18",
+      "id": "NAVIGATORCERES",
       "name": "NAVIGATOR CERES",
       "status": "Pending",
       "category": "inbound",
@@ -471,7 +448,7 @@
       ]
     },
     {
-      "id": "CARAVELLE-19",
+      "id": "CARAVELLE",
       "name": "CARAVELLE",
       "status": "Pending",
       "category": "inbound",
@@ -494,7 +471,7 @@
       ]
     },
     {
-      "id": "BERNINA-20",
+      "id": "BERNINA",
       "name": "BERNINA",
       "status": "Pending",
       "category": "inbound",
@@ -517,7 +494,7 @@
       ]
     },
     {
-      "id": "SAKIZAYAELEGANCE-21",
+      "id": "SAKIZAYAELEGANCE",
       "name": "SAKIZAYA ELEGANCE",
       "status": "Pending",
       "category": "inbound",
@@ -540,7 +517,7 @@
       ]
     },
     {
-      "id": "BELLESTELLA-22",
+      "id": "BELLESTELLA",
       "name": "BELLE STELLA",
       "status": "Pending",
       "category": "inbound",
@@ -563,7 +540,30 @@
       ]
     },
     {
-      "id": "MAERSKSTRALSUND-23",
+      "id": "PAVOBRAVE",
+      "name": "PAVO BRAVE",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Anchorage 03",
+      "cargo": "Wheat",
+      "arrival": "01/02/2027 1200",
+      "departure": "01/10/2027 1600",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.299,
+      "lon": -130.376,
+      "locationVerified": true,
+      "locationLabel": "Anchorage 03",
+      "locationType": "published anchorage reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "MAERSKSTRALSUND",
       "name": "MAERSK STRALSUND",
       "status": "Pending",
       "category": "inbound",
@@ -586,7 +586,7 @@
       ]
     },
     {
-      "id": "GREENFIELD-24",
+      "id": "GREENFIELD",
       "name": "GREENFIELD",
       "status": "Pending",
       "category": "inbound",
@@ -609,10 +609,10 @@
       ]
     },
     {
-      "id": "AQUAMARINEPROGRESSII-25",
+      "id": "AQUAMARINEPROGRESSII",
       "name": "AQUAMARINE PROGRESS II",
       "status": "Pending",
-      "category": "anchored",
+      "category": "inbound",
       "berth": "Arrives to Anchorage 27",
       "cargo": "L.P. Gas",
       "arrival": "01/01/2027 1800",
@@ -635,9 +635,14 @@
   "notes": [
     "A failed feed must never be interpreted as zero vessel activity.",
     "An empty feed means extraction succeeded but returned no vessels.",
+    "Inbound classification takes priority over anchorage berth descriptions.",
+    "AIS-only observations are not confirmed PRPA arrivals or departures.",
+    "AIS-only observations remain unknown until independently classified.",
+    "Each vessel is assigned one classification only.",
+    "Vessels are matched between sources using normalized names.",
     "Map coordinates are shown only for named PRPA berth or anchorage references or actual AIS coordinates.",
     "Published berth and anchorage coordinates are reference locations, not independently verified GPS positions.",
-    "AIS-only observations are not confirmed PRPA arrivals or departures.",
-    "Unknown classifications must not be silently counted as inbound."
+    "Unknown classifications must not be silently counted as inbound.",
+    "A successful snapshot records the actual collection timestamp."
   ]
 }
