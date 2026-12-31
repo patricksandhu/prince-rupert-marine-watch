@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-31T18:14:58.965Z",
-  "updatedAtLocal": "Dec 31, 2026, 11:14:58 a.m.",
+  "updatedAt": "2026-12-31T19:08:29.462Z",
+  "updatedAtLocal": "Dec 31, 2026, 12:08:29 p.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
@@ -9,7 +9,7 @@
       "ok": true,
       "status": "ok",
       "count": 25,
-      "checkedAt": "2026-12-31T18:14:58.965Z",
+      "checkedAt": "2026-12-31T19:08:29.462Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,7 +17,7 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-31T18:14:58.965Z",
+      "checkedAt": "2026-12-31T19:08:29.462Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
@@ -25,8 +25,8 @@
   "counts": {
     "total": 25,
     "in_dock": 4,
-    "anchored": 2,
-    "inbound": 12,
+    "anchored": 1,
+    "inbound": 13,
     "departed": 7,
     "unknown": 0,
     "liveAisMatched": 0,
@@ -75,29 +75,6 @@
       "locationVerified": true,
       "locationLabel": "Watson Island Bulk Terminal",
       "locationType": "published berth reference",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
-      "id": "ATLANTICRAVEN",
-      "name": "ATLANTIC RAVEN",
-      "status": "Arrived",
-      "category": "anchored",
-      "berth": "Anchorage 03a",
-      "cargo": "Miscellaneous",
-      "arrival": "12/29/2026 1001",
-      "departure": "12/31/2026 0915",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": 54.299,
-      "lon": -130.376,
-      "locationVerified": true,
-      "locationLabel": "Anchorage 03",
-      "locationType": "published anchorage reference",
       "sources": [
         "PRPA"
       ]
@@ -397,6 +374,29 @@
       "locationVerified": false,
       "locationLabel": "Arrives to Triple Island Pilot Station",
       "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "COSCOPIRAEUS",
+      "name": "COSCO PIRAEUS",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Fairview North",
+      "cargo": "Container",
+      "arrival": "01/07/2027 0300",
+      "departure": "01/09/2027 1600",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.2902,
+      "lon": -130.3545,
+      "locationVerified": true,
+      "locationLabel": "Fairview North",
+      "locationType": "published berth reference",
       "sources": [
         "PRPA"
       ]
