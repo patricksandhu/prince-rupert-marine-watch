@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-31T22:50:10.361Z",
-  "updatedAtLocal": "Dec 31, 2026, 3:50:10 p.m.",
+  "updatedAt": "2026-12-31T23:30:17.153Z",
+  "updatedAtLocal": "Dec 31, 2026, 4:30:17 p.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
     "prpa": {
       "ok": true,
       "status": "ok",
-      "count": 27,
-      "checkedAt": "2026-12-31T22:50:10.361Z",
+      "count": 26,
+      "checkedAt": "2026-12-31T23:30:17.153Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,15 +17,15 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-31T22:50:10.361Z",
+      "checkedAt": "2026-12-31T23:30:17.153Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
   },
   "counts": {
-    "total": 27,
+    "total": 26,
     "in_dock": 4,
-    "anchored": 1,
+    "anchored": 0,
     "inbound": 15,
     "departed": 7,
     "unknown": 0,
@@ -64,7 +64,7 @@
       "berth": "Watson Island Bulk Terminal",
       "cargo": "L.P. Gas",
       "arrival": "12/29/2026 1028",
-      "departure": "01/02/2027 0900",
+      "departure": "01/01/2027 0830",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
@@ -121,29 +121,6 @@
       "locationVerified": true,
       "locationLabel": "Westview Terminal",
       "locationType": "published berth reference",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
-      "id": "CORONAROYAL",
-      "name": "CORONA ROYAL",
-      "status": "Arrived",
-      "category": "anchored",
-      "berth": "Anchorage 25",
-      "cargo": "Low Sulphur Marine Gas Oil (LSMGO), Thermal Coal, Gas Oil / Diesel",
-      "arrival": "01/19/2026 1228",
-      "departure": "01/15/2027 2359",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": 54.198,
-      "lon": -130.51,
-      "locationVerified": true,
-      "locationLabel": "Anchorage 25",
-      "locationType": "published anchorage reference",
       "sources": [
         "PRPA"
       ]
@@ -316,7 +293,7 @@
       "category": "inbound",
       "berth": "Arrives to Anchorage 17",
       "cargo": "Metalurgical Coal",
-      "arrival": "12/31/2026 2330",
+      "arrival": "12/31/2026 2300",
       "departure": "01/09/2027 0000",
       "liveAis": false,
       "mmsi": null,
@@ -339,7 +316,7 @@
       "category": "inbound",
       "berth": "Arrives to Anchorage 04",
       "cargo": "Petroleum Coke",
-      "arrival": "12/31/2026 1600",
+      "arrival": "12/31/2026 1900",
       "departure": "01/05/2027 1200",
       "liveAis": false,
       "mmsi": null,
