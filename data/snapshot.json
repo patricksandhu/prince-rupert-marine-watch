@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-31T20:34:38.435Z",
-  "updatedAtLocal": "Dec 31, 2026, 1:34:38 p.m.",
+  "updatedAt": "2026-12-31T21:20:29.081Z",
+  "updatedAtLocal": "Dec 31, 2026, 2:20:29 p.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
     "prpa": {
       "ok": true,
       "status": "ok",
-      "count": 28,
-      "checkedAt": "2026-12-31T20:34:38.435Z",
+      "count": 27,
+      "checkedAt": "2026-12-31T21:20:29.081Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,17 +17,17 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-31T20:34:38.435Z",
+      "checkedAt": "2026-12-31T21:20:29.081Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
   },
   "counts": {
-    "total": 28,
+    "total": 27,
     "in_dock": 4,
     "anchored": 1,
     "inbound": 15,
-    "departed": 8,
+    "departed": 7,
     "unknown": 0,
     "liveAisMatched": 0,
     "aisOnly": 0
@@ -272,29 +272,6 @@
       "cargo": "Wheat",
       "arrival": "12/19/2026 1942",
       "departure": "12/30/2026 2032",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": null,
-      "lon": null,
-      "locationVerified": false,
-      "locationLabel": "Triple Island Pilot Station",
-      "locationType": "not mapped",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
-      "id": "GASWISDOM",
-      "name": "GAS WISDOM",
-      "status": "Departed",
-      "category": "departed",
-      "berth": "Triple Island Pilot Station",
-      "cargo": "L.P. Gas",
-      "arrival": "12/15/2026 1640",
-      "departure": "12/26/2026 1355",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
