@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-31T19:54:29.233Z",
-  "updatedAtLocal": "Dec 31, 2026, 12:54:29 p.m.",
+  "updatedAt": "2026-12-31T20:34:38.435Z",
+  "updatedAtLocal": "Dec 31, 2026, 1:34:38 p.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
     "prpa": {
       "ok": true,
       "status": "ok",
-      "count": 27,
-      "checkedAt": "2026-12-31T19:54:29.233Z",
+      "count": 28,
+      "checkedAt": "2026-12-31T20:34:38.435Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,16 +17,16 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-31T19:54:29.233Z",
+      "checkedAt": "2026-12-31T20:34:38.435Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
   },
   "counts": {
-    "total": 27,
+    "total": 28,
     "in_dock": 4,
     "anchored": 1,
-    "inbound": 14,
+    "inbound": 15,
     "departed": 8,
     "unknown": 0,
     "liveAisMatched": 0,
@@ -456,6 +456,29 @@
       "cargo": "Wheat",
       "arrival": "01/05/2027 0900",
       "departure": "01/17/2027 0000",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Arrives to Triple Island Pilot Station",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "NEWLEGACY",
+      "name": "NEW LEGACY",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Triple Island Pilot Station",
+      "cargo": "Wood Pellets",
+      "arrival": "01/04/2027 1600",
+      "departure": "01/08/2027 0000",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
