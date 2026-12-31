@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-31T12:28:37.873Z",
-  "updatedAtLocal": "Dec 31, 2026, 5:28:37 a.m.",
+  "updatedAt": "2026-12-31T13:36:03.454Z",
+  "updatedAtLocal": "Dec 31, 2026, 6:36:03 a.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
@@ -9,7 +9,7 @@
       "ok": true,
       "status": "ok",
       "count": 25,
-      "checkedAt": "2026-12-31T12:28:37.873Z",
+      "checkedAt": "2026-12-31T13:36:03.454Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,17 +17,17 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-31T12:28:37.873Z",
+      "checkedAt": "2026-12-31T13:36:03.454Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
   },
   "counts": {
     "total": 25,
-    "in_dock": 5,
+    "in_dock": 4,
     "anchored": 2,
     "inbound": 12,
-    "departed": 6,
+    "departed": 7,
     "unknown": 0,
     "liveAisMatched": 0,
     "aisOnly": 0
@@ -126,29 +126,6 @@
       ]
     },
     {
-      "id": "KONAEXPLORER",
-      "name": "KONA EXPLORER",
-      "status": "Arrived",
-      "category": "in_dock",
-      "berth": "Trigon Pacific Terminal",
-      "cargo": "Metalurgical Coal",
-      "arrival": "12/26/2026 0624",
-      "departure": "12/31/2026 0336",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": 54.2206,
-      "lon": -130.3248,
-      "locationVerified": true,
-      "locationLabel": "Trigon Pacific Terminal",
-      "locationType": "published berth reference",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
       "id": "STARGALAXY",
       "name": "STAR GALAXY",
       "status": "Arrived",
@@ -203,6 +180,29 @@
       "cargo": "Low Sulphur Marine Gas Oil (LSMGO), Fuel Oil, Very Low Sulfur Fuel Oil (VLSFO)",
       "arrival": "12/26/2026 0925",
       "departure": "12/28/2026 1600",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Triple Island Pilot Station",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "KONAEXPLORER",
+      "name": "KONA EXPLORER",
+      "status": "Departed",
+      "category": "departed",
+      "berth": "Triple Island Pilot Station",
+      "cargo": "Metalurgical Coal",
+      "arrival": "12/26/2026 0624",
+      "departure": "12/31/2026 0336",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
