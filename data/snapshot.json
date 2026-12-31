@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-31T10:45:39.746Z",
-  "updatedAtLocal": "Dec 31, 2026, 3:45:39 a.m.",
+  "updatedAt": "2026-12-31T11:40:51.166Z",
+  "updatedAtLocal": "Dec 31, 2026, 4:40:51 a.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
     "prpa": {
       "ok": true,
       "status": "ok",
-      "count": 26,
-      "checkedAt": "2026-12-31T10:45:39.746Z",
+      "count": 25,
+      "checkedAt": "2026-12-31T11:40:51.166Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,17 +17,17 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-31T10:45:39.746Z",
+      "checkedAt": "2026-12-31T11:40:51.166Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
   },
   "counts": {
-    "total": 26,
+    "total": 25,
     "in_dock": 5,
     "anchored": 2,
     "inbound": 12,
-    "departed": 7,
+    "departed": 6,
     "unknown": 0,
     "liveAisMatched": 0,
     "aisOnly": 0
@@ -64,7 +64,7 @@
       "berth": "Watson Island Bulk Terminal",
       "cargo": "L.P. Gas",
       "arrival": "12/29/2026 1028",
-      "departure": "01/02/2027 0300",
+      "departure": "01/02/2027 0900",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
@@ -156,7 +156,7 @@
       "berth": "Westview Terminal",
       "cargo": "Low Sulphur Marine Gas Oil (LSMGO), Wood Pellets",
       "arrival": "12/26/2026 0124",
-      "departure": "01/02/2027 0000",
+      "departure": "01/05/2027 0000",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
@@ -179,7 +179,7 @@
       "berth": "Anchorage 25",
       "cargo": "Low Sulphur Marine Gas Oil (LSMGO), Thermal Coal, Gas Oil / Diesel",
       "arrival": "01/19/2026 1228",
-      "departure": "01/01/2027 2359",
+      "departure": "01/15/2027 2359",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
@@ -287,29 +287,6 @@
       ]
     },
     {
-      "id": "ORIENTPRIDE",
-      "name": "ORIENT PRIDE",
-      "status": "Departed",
-      "category": "departed",
-      "berth": "Triple Island Pilot Station",
-      "cargo": "None",
-      "arrival": "12/18/2026 1140",
-      "departure": "12/26/2026 0430",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": null,
-      "lon": null,
-      "locationVerified": false,
-      "locationLabel": "Triple Island Pilot Station",
-      "locationType": "not mapped",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
       "id": "GASWISDOM",
       "name": "GAS WISDOM",
       "status": "Departed",
@@ -385,7 +362,7 @@
       "category": "inbound",
       "berth": "Arrives to Anchorage 04",
       "cargo": "Petroleum Coke",
-      "arrival": "12/31/2026 1300",
+      "arrival": "12/31/2026 1600",
       "departure": "01/05/2027 1200",
       "liveAis": false,
       "mmsi": null,
@@ -397,6 +374,29 @@
       "locationVerified": true,
       "locationLabel": "Anchorage 04",
       "locationType": "published anchorage reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "BELLESTELLA",
+      "name": "BELLE STELLA",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Triple Island Pilot Station",
+      "cargo": "Logs",
+      "arrival": "01/08/2027 1800",
+      "departure": "01/12/2027 0000",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Arrives to Triple Island Pilot Station",
+      "locationType": "not mapped",
       "sources": [
         "PRPA"
       ]
@@ -517,24 +517,24 @@
       ]
     },
     {
-      "id": "BELLESTELLA",
-      "name": "BELLE STELLA",
+      "id": "MAERSKSTRALSUND",
+      "name": "MAERSK STRALSUND",
       "status": "Pending",
       "category": "inbound",
-      "berth": "Arrives to Triple Island Pilot Station",
-      "cargo": "Logs",
-      "arrival": "01/02/2027 1200",
-      "departure": "01/12/2027 0000",
+      "berth": "Arrives to Fairview South",
+      "cargo": "Container",
+      "arrival": "01/02/2027 2000",
+      "departure": "01/06/2027 0000",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
       "lengthM": null,
       "aisDestination": null,
-      "lat": null,
-      "lon": null,
-      "locationVerified": false,
-      "locationLabel": "Arrives to Triple Island Pilot Station",
-      "locationType": "not mapped",
+      "lat": 54.2836,
+      "lon": -130.3528,
+      "locationVerified": true,
+      "locationLabel": "Fairview South",
+      "locationType": "published berth reference",
       "sources": [
         "PRPA"
       ]
@@ -563,23 +563,23 @@
       ]
     },
     {
-      "id": "MAERSKSTRALSUND",
-      "name": "MAERSK STRALSUND",
+      "id": "AQUAMARINEPROGRESSII",
+      "name": "AQUAMARINE PROGRESS II",
       "status": "Pending",
       "category": "inbound",
-      "berth": "Arrives to Fairview South",
-      "cargo": "Container",
-      "arrival": "01/02/2027 0200",
+      "berth": "Arrives to Trigon Pacific Terminal",
+      "cargo": "L.P. Gas",
+      "arrival": "01/01/2027 2000",
       "departure": "01/06/2027 0000",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
       "lengthM": null,
       "aisDestination": null,
-      "lat": 54.2836,
-      "lon": -130.3528,
+      "lat": 54.2206,
+      "lon": -130.3248,
       "locationVerified": true,
-      "locationLabel": "Fairview South",
+      "locationLabel": "Trigon Pacific Terminal",
       "locationType": "published berth reference",
       "sources": [
         "PRPA"
@@ -603,29 +603,6 @@
       "lon": -130.3528,
       "locationVerified": true,
       "locationLabel": "Fairview South",
-      "locationType": "published berth reference",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
-      "id": "AQUAMARINEPROGRESSII",
-      "name": "AQUAMARINE PROGRESS II",
-      "status": "Pending",
-      "category": "inbound",
-      "berth": "Arrives to Trigon Pacific Terminal",
-      "cargo": "L.P. Gas",
-      "arrival": "01/01/2027 1800",
-      "departure": "01/06/2027 0000",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": 54.2206,
-      "lon": -130.3248,
-      "locationVerified": true,
-      "locationLabel": "Trigon Pacific Terminal",
       "locationType": "published berth reference",
       "sources": [
         "PRPA"
