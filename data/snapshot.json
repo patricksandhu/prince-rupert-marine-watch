@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-31T04:38:38.807Z",
-  "updatedAtLocal": "Dec 30, 2026, 9:38:38 p.m.",
+  "updatedAt": "2026-12-31T05:37:47.320Z",
+  "updatedAtLocal": "Dec 30, 2026, 10:37:47 p.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
     "prpa": {
       "ok": true,
       "status": "ok",
-      "count": 26,
-      "checkedAt": "2026-12-31T04:38:38.807Z",
+      "count": 25,
+      "checkedAt": "2026-12-31T05:37:47.320Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,14 +17,14 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-31T04:38:38.807Z",
+      "checkedAt": "2026-12-31T05:37:47.320Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
   },
   "counts": {
-    "total": 26,
-    "in_dock": 6,
+    "total": 25,
+    "in_dock": 5,
     "anchored": 2,
     "inbound": 12,
     "departed": 6,
@@ -166,29 +166,6 @@
       "lon": -130.3515,
       "locationVerified": true,
       "locationLabel": "Westview Terminal",
-      "locationType": "published berth reference",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
-      "id": "SEADUTY",
-      "name": "SEADUTY",
-      "status": "Arrived",
-      "category": "in_dock",
-      "berth": "Prince Rupert Grain",
-      "cargo": "Wheat",
-      "arrival": "12/19/2026 1942",
-      "departure": "12/30/2026 2032",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": 54.2294,
-      "lon": -130.3272,
-      "locationVerified": true,
-      "locationLabel": "Prince Rupert Grain",
       "locationType": "published berth reference",
       "sources": [
         "PRPA"
