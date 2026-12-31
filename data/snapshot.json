@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-31T00:17:31.363Z",
-  "updatedAtLocal": "Dec 30, 2026, 5:17:31 p.m.",
+  "updatedAt": "2026-12-31T01:35:01.138Z",
+  "updatedAtLocal": "Dec 30, 2026, 6:35:01 p.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
@@ -9,7 +9,7 @@
       "ok": true,
       "status": "ok",
       "count": 26,
-      "checkedAt": "2026-12-31T00:17:31.363Z",
+      "checkedAt": "2026-12-31T01:35:01.138Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,7 +17,7 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-31T00:17:31.363Z",
+      "checkedAt": "2026-12-31T01:35:01.138Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
@@ -133,7 +133,7 @@
       "berth": "Trigon Pacific Terminal",
       "cargo": "Metalurgical Coal",
       "arrival": "12/26/2026 0624",
-      "departure": "12/30/2026 2200",
+      "departure": "12/31/2026 0200",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
@@ -613,7 +613,7 @@
       "name": "AQUAMARINE PROGRESS II",
       "status": "Pending",
       "category": "inbound",
-      "berth": "Arrives to Anchorage 27",
+      "berth": "Arrives to Trigon Pacific Terminal",
       "cargo": "L.P. Gas",
       "arrival": "01/01/2027 1800",
       "departure": "01/06/2027 0000",
@@ -622,11 +622,11 @@
       "vesselType": null,
       "lengthM": null,
       "aisDestination": null,
-      "lat": null,
-      "lon": null,
-      "locationVerified": false,
-      "locationLabel": "Arrives to Anchorage 27",
-      "locationType": "not mapped",
+      "lat": 54.2206,
+      "lon": -130.3248,
+      "locationVerified": true,
+      "locationLabel": "Trigon Pacific Terminal",
+      "locationType": "published berth reference",
       "sources": [
         "PRPA"
       ]
