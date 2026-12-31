@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-31T19:08:29.462Z",
-  "updatedAtLocal": "Dec 31, 2026, 12:08:29 p.m.",
+  "updatedAt": "2026-12-31T19:54:29.233Z",
+  "updatedAtLocal": "Dec 31, 2026, 12:54:29 p.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
     "prpa": {
       "ok": true,
       "status": "ok",
-      "count": 25,
-      "checkedAt": "2026-12-31T19:08:29.462Z",
+      "count": 27,
+      "checkedAt": "2026-12-31T19:54:29.233Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,17 +17,17 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2026-12-31T19:08:29.462Z",
+      "checkedAt": "2026-12-31T19:54:29.233Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
   },
   "counts": {
-    "total": 25,
+    "total": 27,
     "in_dock": 4,
     "anchored": 1,
-    "inbound": 13,
-    "departed": 7,
+    "inbound": 14,
+    "departed": 8,
     "unknown": 0,
     "liveAisMatched": 0,
     "aisOnly": 0
@@ -144,6 +144,29 @@
       "locationVerified": true,
       "locationLabel": "Anchorage 25",
       "locationType": "published anchorage reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "ATLANTICRAVEN",
+      "name": "ATLANTIC RAVEN",
+      "status": "Departed",
+      "category": "departed",
+      "berth": "Genn and Lawyer Islands",
+      "cargo": "Miscellaneous",
+      "arrival": "12/29/2026 1001",
+      "departure": "12/31/2026 0915",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Genn and Lawyer Islands",
+      "locationType": "not mapped",
       "sources": [
         "PRPA"
       ]
@@ -397,6 +420,29 @@
       "locationVerified": true,
       "locationLabel": "Fairview North",
       "locationType": "published berth reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "KRINI",
+      "name": "KRINI",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Triple Island Pilot Station",
+      "cargo": "Wheat",
+      "arrival": "01/06/2027 0600",
+      "departure": "01/12/2027 1600",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Arrives to Triple Island Pilot Station",
+      "locationType": "not mapped",
       "sources": [
         "PRPA"
       ]
