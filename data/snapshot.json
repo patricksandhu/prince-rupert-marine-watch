@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2027-01-01T05:41:39.492Z",
-  "updatedAtLocal": "Dec 31, 2026, 10:41:39 p.m.",
+  "updatedAt": "2027-01-01T06:41:09.253Z",
+  "updatedAtLocal": "Dec 31, 2026, 11:41:09 p.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
@@ -9,7 +9,7 @@
       "ok": true,
       "status": "ok",
       "count": 28,
-      "checkedAt": "2027-01-01T05:41:39.492Z",
+      "checkedAt": "2027-01-01T06:41:09.253Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,7 +17,7 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2027-01-01T05:41:39.492Z",
+      "checkedAt": "2027-01-01T06:41:09.253Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
@@ -33,6 +33,29 @@
     "aisOnly": 0
   },
   "vessels": [
+    {
+      "id": "ANDONIS",
+      "name": "ANDONIS",
+      "status": "Arrived",
+      "category": "inbound",
+      "berth": "Inbound to Anchorage 17",
+      "cargo": "Metalurgical Coal",
+      "arrival": "12/31/2026 2141",
+      "departure": "01/09/2027 0000",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": null,
+      "lon": null,
+      "locationVerified": false,
+      "locationLabel": "Inbound to Anchorage 17",
+      "locationType": "not mapped",
+      "sources": [
+        "PRPA"
+      ]
+    },
     {
       "id": "LEGATOII",
       "name": "LEGATO II",
@@ -327,29 +350,6 @@
       "lon": null,
       "locationVerified": false,
       "locationLabel": "Triple Island Pilot Station",
-      "locationType": "not mapped",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
-      "id": "ANDONIS",
-      "name": "ANDONIS",
-      "status": "Pending",
-      "category": "inbound",
-      "berth": "Arrives to Anchorage 17",
-      "cargo": "Metalurgical Coal",
-      "arrival": "12/31/2026 2300",
-      "departure": "01/09/2027 0000",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": null,
-      "lon": null,
-      "locationVerified": false,
-      "locationLabel": "Arrives to Anchorage 17",
       "locationType": "not mapped",
       "sources": [
         "PRPA"
