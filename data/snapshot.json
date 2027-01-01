@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2027-01-01T01:44:24.268Z",
-  "updatedAtLocal": "Dec 31, 2026, 6:44:24 p.m.",
+  "updatedAt": "2027-01-01T02:37:08.526Z",
+  "updatedAtLocal": "Dec 31, 2026, 7:37:08 p.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
     "prpa": {
       "ok": true,
       "status": "ok",
-      "count": 27,
-      "checkedAt": "2027-01-01T01:44:24.268Z",
+      "count": 28,
+      "checkedAt": "2027-01-01T02:37:08.526Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,22 +17,45 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2027-01-01T01:44:24.268Z",
+      "checkedAt": "2027-01-01T02:37:08.526Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
   },
   "counts": {
-    "total": 27,
+    "total": 28,
     "in_dock": 4,
     "anchored": 1,
-    "inbound": 15,
+    "inbound": 16,
     "departed": 7,
     "unknown": 0,
     "liveAisMatched": 0,
     "aisOnly": 0
   },
   "vessels": [
+    {
+      "id": "LEGATOII",
+      "name": "LEGATO II",
+      "status": "Arrived",
+      "category": "inbound",
+      "berth": "Inbound to Anchorage 04",
+      "cargo": "Petroleum Coke",
+      "arrival": "12/31/2026 1742",
+      "departure": "01/05/2027 1200",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.294,
+      "lon": -130.382,
+      "locationVerified": true,
+      "locationLabel": "Anchorage 04",
+      "locationType": "published anchorage reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
     {
       "id": "ANDREASJR",
       "name": "ANDREAS JR",
@@ -333,29 +356,6 @@
       ]
     },
     {
-      "id": "LEGATOII",
-      "name": "LEGATO II",
-      "status": "Pending",
-      "category": "inbound",
-      "berth": "Arrives to Anchorage 04",
-      "cargo": "Petroleum Coke",
-      "arrival": "12/31/2026 1900",
-      "departure": "01/05/2027 1200",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": 54.294,
-      "lon": -130.382,
-      "locationVerified": true,
-      "locationLabel": "Anchorage 04",
-      "locationType": "published anchorage reference",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
       "id": "BELLESTELLA",
       "name": "BELLE STELLA",
       "status": "Pending",
@@ -396,6 +396,29 @@
       "lon": -130.3545,
       "locationVerified": true,
       "locationLabel": "Fairview North",
+      "locationType": "published berth reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "TSINGTAOEXPRESS",
+      "name": "TSINGTAO EXPRESS",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Fairview South",
+      "cargo": "Container",
+      "arrival": "01/06/2027 1130",
+      "departure": "01/09/2027 0100",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.2836,
+      "lon": -130.3528,
+      "locationVerified": true,
+      "locationLabel": "Fairview South",
       "locationType": "published berth reference",
       "sources": [
         "PRPA"
