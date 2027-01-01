@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2027-01-01T11:29:53.773Z",
-  "updatedAtLocal": "Jan 1, 2027, 4:29:53 a.m.",
+  "updatedAt": "2027-01-01T12:17:14.939Z",
+  "updatedAtLocal": "Jan 1, 2027, 5:17:14 a.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
@@ -9,7 +9,7 @@
       "ok": true,
       "status": "ok",
       "count": 28,
-      "checkedAt": "2027-01-01T11:29:53.773Z",
+      "checkedAt": "2027-01-01T12:17:14.939Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,7 +17,7 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2027-01-01T11:29:53.773Z",
+      "checkedAt": "2027-01-01T12:17:14.939Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
@@ -133,7 +133,7 @@
       "berth": "Fairview South",
       "cargo": "Container",
       "arrival": "12/28/2026 1949",
-      "departure": "01/02/2027 1600",
+      "departure": "01/02/2027 1630",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
@@ -615,7 +615,7 @@
       "category": "inbound",
       "berth": "Arrives to Anchorage 03",
       "cargo": "Wheat",
-      "arrival": "01/02/2027 1200",
+      "arrival": "01/02/2027 1400",
       "departure": "01/10/2027 1600",
       "liveAis": false,
       "mmsi": null,
@@ -627,6 +627,29 @@
       "locationVerified": true,
       "locationLabel": "Anchorage 03",
       "locationType": "published anchorage reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "GREENFIELD",
+      "name": "GREENFIELD",
+      "status": "Pending",
+      "category": "inbound",
+      "berth": "Arrives to Fairview South",
+      "cargo": "Container",
+      "arrival": "01/02/2027 0300",
+      "departure": "01/08/2027 0000",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.2836,
+      "lon": -130.3528,
+      "locationVerified": true,
+      "locationLabel": "Fairview South",
+      "locationType": "published berth reference",
       "sources": [
         "PRPA"
       ]
@@ -649,29 +672,6 @@
       "lon": -130.3248,
       "locationVerified": true,
       "locationLabel": "Trigon Pacific Terminal",
-      "locationType": "published berth reference",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
-      "id": "GREENFIELD",
-      "name": "GREENFIELD",
-      "status": "Pending",
-      "category": "inbound",
-      "berth": "Arrives to Fairview South",
-      "cargo": "Container",
-      "arrival": "01/01/2027 2000",
-      "departure": "01/08/2027 0000",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": 54.2836,
-      "lon": -130.3528,
-      "locationVerified": true,
-      "locationLabel": "Fairview South",
       "locationType": "published berth reference",
       "sources": [
         "PRPA"
