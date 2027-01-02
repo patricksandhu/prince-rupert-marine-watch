@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2027-01-02T08:27:38.858Z",
-  "updatedAtLocal": "Jan 2, 2027, 1:27:38 a.m.",
+  "updatedAt": "2027-01-02T09:14:46.452Z",
+  "updatedAtLocal": "Jan 2, 2027, 2:14:46 a.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
@@ -9,7 +9,7 @@
       "ok": true,
       "status": "ok",
       "count": 27,
-      "checkedAt": "2027-01-02T08:27:38.858Z",
+      "checkedAt": "2027-01-02T09:14:46.452Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,7 +17,7 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2027-01-02T08:27:38.858Z",
+      "checkedAt": "2027-01-02T09:14:46.452Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
