@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2027-01-02T11:59:16.593Z",
-  "updatedAtLocal": "Jan 2, 2027, 4:59:16 a.m.",
+  "updatedAt": "2027-01-02T12:47:00.750Z",
+  "updatedAtLocal": "Jan 2, 2027, 5:47:00 a.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
@@ -9,7 +9,7 @@
       "ok": true,
       "status": "ok",
       "count": 27,
-      "checkedAt": "2027-01-02T11:59:16.593Z",
+      "checkedAt": "2027-01-02T12:47:00.750Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,16 +17,16 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2027-01-02T11:59:16.593Z",
+      "checkedAt": "2027-01-02T12:47:00.750Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
   },
   "counts": {
     "total": 27,
-    "in_dock": 4,
+    "in_dock": 5,
     "anchored": 2,
-    "inbound": 13,
+    "inbound": 12,
     "departed": 7,
     "unknown": 1,
     "liveAisMatched": 0,
@@ -175,11 +175,11 @@
       "id": "GREENFIELD",
       "name": "GREENFIELD",
       "status": "Arrived",
-      "category": "inbound",
-      "berth": "Inbound to Fairview North",
+      "category": "in_dock",
+      "berth": "Fairview North",
       "cargo": "Container",
       "arrival": "01/02/2027 0151",
-      "departure": "01/03/2027 0800",
+      "departure": "01/06/2027 0800",
       "liveAis": false,
       "mmsi": null,
       "vesselType": null,
