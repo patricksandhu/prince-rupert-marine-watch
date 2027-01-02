@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2027-01-02T09:57:46.292Z",
-  "updatedAtLocal": "Jan 2, 2027, 2:57:46 a.m.",
+  "updatedAt": "2027-01-02T10:34:36.021Z",
+  "updatedAtLocal": "Jan 2, 2027, 3:34:36 a.m.",
   "timezone": "America/Vancouver",
   "health": "error",
   "feeds": {
@@ -9,7 +9,7 @@
       "ok": true,
       "status": "ok",
       "count": 27,
-      "checkedAt": "2027-01-02T09:57:46.292Z",
+      "checkedAt": "2027-01-02T10:34:36.021Z",
       "error": null,
       "url": "https://www.rupertport.com/arrivals-departures/"
     },
@@ -17,7 +17,7 @@
       "ok": false,
       "status": "error",
       "count": 0,
-      "checkedAt": "2027-01-02T09:57:46.292Z",
+      "checkedAt": "2027-01-02T10:34:36.021Z",
       "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
       "url": "https://transportial.com/en-us/tools/freight-map/port/prince-rupert"
     }
@@ -167,6 +167,29 @@
       "locationVerified": true,
       "locationLabel": "Anchorage 25",
       "locationType": "published anchorage reference",
+      "sources": [
+        "PRPA"
+      ]
+    },
+    {
+      "id": "GREENFIELD",
+      "name": "GREENFIELD",
+      "status": "Arrived",
+      "category": "inbound",
+      "berth": "Inbound to Fairview North",
+      "cargo": "Container",
+      "arrival": "01/02/2027 0151",
+      "departure": "01/03/2027 0800",
+      "liveAis": false,
+      "mmsi": null,
+      "vesselType": null,
+      "lengthM": null,
+      "aisDestination": null,
+      "lat": 54.2902,
+      "lon": -130.3545,
+      "locationVerified": true,
+      "locationLabel": "Fairview North",
+      "locationType": "published berth reference",
       "sources": [
         "PRPA"
       ]
@@ -627,29 +650,6 @@
       "locationVerified": true,
       "locationLabel": "Anchorage 03",
       "locationType": "published anchorage reference",
-      "sources": [
-        "PRPA"
-      ]
-    },
-    {
-      "id": "GREENFIELD",
-      "name": "GREENFIELD",
-      "status": "Pending",
-      "category": "inbound",
-      "berth": "Arrives to Fairview North",
-      "cargo": "Container",
-      "arrival": "01/02/2027 0300",
-      "departure": "01/03/2027 0800",
-      "liveAis": false,
-      "mmsi": null,
-      "vesselType": null,
-      "lengthM": null,
-      "aisDestination": null,
-      "lat": 54.2902,
-      "lon": -130.3545,
-      "locationVerified": true,
-      "locationLabel": "Fairview North",
-      "locationType": "published berth reference",
       "sources": [
         "PRPA"
       ]
